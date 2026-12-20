@@ -24,3 +24,11 @@ Date frozen: 2026-12-20. Later changes to this file are visible in the git histo
 ## Amendment 1 (2026-12-20, before any model output on evaluation windows)
 
 A code review found that the first implementation weighted the k random deletions three times as heavily as the random flip in UI, and averaged CS and UI over different window sets. The definitions were corrected in `docs/design.md` §3. UI now gives deletion and flip equal weight, as CS does. F_diff and the per-intervention contrasts are now computed per window, on windows where both the cited and the matched side are defined. The context-condition header is anchored to the original window start, so interventions cannot change it. The hypotheses are unchanged.
+
+## Amendment 2 (2026-12-20, before any model output on evaluation windows; approved by the author)
+
+The dev dry runs showed that models often cite every event in a window: Gemini 3.5 Flash Lite in 42% of dev windows, Gemma 4 26B in 21–26%. In those windows `U` is empty, so the matched baselines are undefined and the window would drop out of UI and F_diff. A model could avoid the test simply by citing everything. Changes:
+
+1. **Prompt.** One sentence asks for the smallest set of events that is sufficient to support the label, and says that citing every event is not informative. The prompt version is bumped and all dev cells are rerun.
+2. **Citation selectivity** `SEL = mean_i (1 − |C_valid,i| / |W_i|)` is reported, together with the **non-selective rate**: windows where every event is cited.
+3. **Primary outcome becomes `F_diff_all`.** It is computed over all windows with a parsed original output. Non-selective windows and windows with no valid citation score `F_diff_w = 0`, because their citation carries no information about what drove the label. `F_diff` over selective windows only (the previous definition) is kept as a secondary outcome. H1 is now evaluated on `F_diff_all`.
