@@ -63,3 +63,7 @@ The original call was repeated on 100 eval windows per model (plain prompt):
   - `results/smoke/`
   - `results/dryrun_gemini_api/` (free tier, rate-limited)
   - `results/dryrun_prompt_v2/` (prompt version 2, before Amendment 2)
+
+## Exploratory sensitivity (not preregistered)
+
+`scripts/sensitivity_matched_short.py` → `results/tables/sensitivity_matched_short.md`. 11–26% of windows with a defined matched baseline are matched-short (fewer uncited than cited events). Their per-window F_diff is higher. Excluding them, F_diff is 0.04–0.21 and the lower 95% bound stays above zero in every cell (lowest 0.02, Gemini 3.5 Flash Lite / context). The same script counts 4 Gemma 4 26B windows (3 context, 1 plain) with one invalid cited ID; citation validity rounds to 1.00.
