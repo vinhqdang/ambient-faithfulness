@@ -57,3 +57,17 @@ Abstracts of every arXiv source cited in `chapter/sections_1-3.md` were re-read 
 - Turpin et al. 2023: NeurIPS 2023 proceedings (ACM DL record supplied by the author), Article 3275, pp. 74952–74965, https://dl.acm.org/doi/10.5555/3666122.3669397.
 - Wachter et al. 2018: last page 887 (confirmed by the author); pages 841–887.
 - GNN-XAR volume editors (Springer page supplied by the author): A. Soylu, F. Liu, K. Mitra, Y. Zhang, T.-M. Grønli.
+
+## Third pass (2026-12-20): published versions of arXiv references (Crossref)
+
+Published versions found and cited instead of the arXiv preprint (titles and author lists match):
+- Civitarese et al.: ACM TIST 16(4), 1–32 (2025), doi 10.1145/3725856. In-text year changes from 2024 to 2025.
+- Fiori et al. (critical evaluation): ACM TIoT 6(4), 1–25 (2025), doi 10.1145/3766900.
+- Arrotta et al. (ContextGPT): IEEE SMARTCOMP 2024, 55–62, doi 10.1109/SMARTCOMP61445.2024.00029.
+- Li et al. (ZARA): ACL 2026 (long), 14986–15008, doi 10.18653/v1/2026.acl-long.684. In-text year changes from 2025 to 2026.
+- Sivaroopan et al. (RAG-HAR): IEEE PerCom 2026, 1–12, doi 10.1109/PerCom67906.2026.11524560. In-text year changes from 2025 to 2026.
+- Reichman et al. (SensorQA): ACM SenSys 2025, 282–289, doi 10.1145/3715014.3722074.
+- Bian et al.: PACM IMWUT 10(2), 1–38 (2026), doi 10.1145/3810230.
+- Dhekane & Ploetz: UbiComp Companion 2025, 907–913, doi 10.1145/3714394.3756188.
+No published version found on Crossref (kept as arXiv): SmartBench (Zou et al.), Agnimo et al., Lanham et al.
+The chapter's claims about these works were checked against the arXiv abstracts. The published versions have the same titles and authors; their abstracts were not re-read.
