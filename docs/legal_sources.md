@@ -382,7 +382,7 @@ National Assembly of Vietnam, 15th legislature, 9th session.
   - **Sensitive personal data** is data tied to privacy which, if infringed, directly affects
     legitimate rights and interests. The Law defines it by reference to a list "thuộc danh mục do
     Chính phủ ban hành" (on the list issued by the Government).
-  - The Law itself does **not** list health data. The list is in Decree 356/2025/NĐ-CP (see 5b).
+  - The Law itself does **not** list health data. The list is in Decree 356/2025/NĐ-CP (see 5b; verified against the signed Decree).
 - **Art. 4(1), data-subject rights.** The rights to:
   - be informed;
   - consent, refuse or withdraw consent;
@@ -451,25 +451,30 @@ National Assembly of Vietnam, 15th legislature, 9th session.
 Bảo vệ dữ liệu cá nhân (Decree detailing a number of articles and measures to implement the Law on
 Personal Data Protection).
 
-**Dates and content — [SECONDARY] (luatvietnam.vn).**
-- Issued 31 December 2025, effective 1 January 2026 (Art. 42(1)).
-- **Art. 4(1)(d).** Lists "Tình trạng sức khỏe" (health status) as sensitive personal data.
-  Art. 4(1)(đ) lists biometric and genetic data, and Art. 4(1)(h) lists location determined through
-  location services.
-- **Art. 10, "Bảo vệ dữ liệu cá nhân trong hệ thống trí tuệ nhân tạo, vũ trụ ảo"** (personal data
-  protection in AI and metaverse systems). Clause 3 reportedly obliges controllers to:
-  - notify data subjects of automated processing of personal data;
-  - explain how the algorithm works and its effect on their rights;
-  - offer options for data subjects to opt out ("không tham gia").
+**Source — PRIMARY.** Signed PDF of the Decree as published on the Government Electronic Information Portal (signed by Cổng Thông tin điện tử Chính phủ, Văn phòng Chính phủ, 05.01.2026; signed for the Government by Deputy Prime Minister Nguyễn Hòa Bình). The author downloaded it from the Government website; it was checked page by page on 2026-12-20. It is a scanned document with 37 pages of body text followed by forms (Mẫu số), 71 PDF pages in total.
 
-**Not verified from a primary source.**
-- **Repeal of Decree 13/2023/NĐ-CP.** The same secondary source reports that Art. 42(2) provides
-  that Decree 13/2023/NĐ-CP "hết hiệu lực" (ceases to be effective) from 1 January 2026. Decree 13
-  itself (dated 17 April 2023) was confirmed in the Gazette.
-- **The Decree as a whole.** It was not returned by the Official Gazette search, and the MoJ
-  attachment (vbpl.moj.gov.vn, ND.356.2025.doc) could not be reached.
-- **Treat all article numbers and wording in 5b as unverified** until checked against the Gazette
-  or the MoJ database.
+- **Dates.** Dated Hà Nội, 31 December 2025 (p. 1). Effective 1 January 2026 (Art. 42(1), p. 36).
+- **Art. 4(1), sensitive personal data (pp. 2–3).** The list includes:
+  - (c) private life, personal and family secrets;
+  - (d) "Tình trạng sức khỏe" (health status);
+  - (đ) biometric and genetic data;
+  - (h) location of the individual determined through location services;
+  - (l) data tracking behaviour and the use of telecommunications, social network, online and other cyberspace services.
+- **Art. 4(2).** When processing sensitive data, organisations must set access-restriction rules, processing procedures and security measures.
+- **Art. 10, "Bảo vệ dữ liệu cá nhân trong hệ thống trí tuệ nhân tạo, vũ trụ ảo" (pp. 10–11).**
+  - Clause 1. Personal data may be used to research and develop self-learning algorithms, AI systems and other automated systems, subject to personal data protection rules.
+  - Clause 2. Data resulting from AI inference must receive personal data protection measures if it can be used to identify, or help identify, a specific person.
+  - Clause 3. The controller (or controller-processor) must:
+    - notify the data subject of automated processing of personal data;
+    - explain how the algorithm works and its effect on the data subject's lawful rights and interests;
+    - offer the data subject options not to take part ("quyền không tham gia").
+  - Clause 5(b). Organisations must set up supervision of AI systems on two levels: supervision by competent state authorities, and accountability of controllers to data subjects.
+  - Clause 5(đ). Compliance with personal data protection rules must be assessed once a year.
+  - Clause 6. Data subjects have the right to correct, anonymise and delete identification profiles, including where a platform stores behavioural history.
+- **Art. 41 (p. 36).** Small and start-up enterprises may opt out of PDPL Arts. 21, 22 and 33(2) for 5 years. Micro-enterprises and household businesses are exempt. Neither exemption applies to entities providing data-processing services, directly processing sensitive data, or processing data of ≥100,000 data subjects.
+- **Art. 42(2) (p. 36).** Decree 13/2023/NĐ-CP of 17 April 2023 ceases to be effective from the date this Decree takes effect (1 January 2026).
+
+**Status / caveats.** Article numbers and wording are verified against the signed text. The English renderings above are our paraphrases. A home-sensor AAL system that infers activities processes health-status data (Art. 4(1)(d)), and arguably also private-life data (Art. 4(1)(c)). If inferred activity labels identify the resident, they fall under Art. 10(2), and Art. 10(3) then requires notice, an explanation of how the algorithm works, and an opt-out.
 
 ---
 
@@ -737,16 +742,8 @@ https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469050-1773796868_v1
 
 ## Could not verify (from a primary source)
 
-1. **Decree 356/2025/NĐ-CP:** the full text and article numbers, including:
-   - Art. 4(1)(d) health status as sensitive data;
-   - Art. 10(3) notification, algorithm explanation and opt-out for automated processing;
-   - Art. 42 effect and repeal of Decree 13/2023/NĐ-CP.
-   These are taken from luatvietnam.vn **[SECONDARY]**. The Decree was not in the Gazette search
-   index, and the MoJ database could not be reached.
-2. **Whether Decree 13/2023/NĐ-CP has formally ceased to be effective.** This rests only on the
-   secondary report of Decree 356, Art. 42(2). PDPL Art. 39 presupposes that Decree 13 is being
-   replaced but does not itself repeal it.
-3. **The GDPR part of the EU Digital Omnibus** (Commission proposal of November 2025, reportedly
+1. ~~Decree 356/2025/NĐ-CP~~ and ~~the repeal of Decree 13/2023/NĐ-CP~~: now verified against the signed Government PDF (see 5b; verified against the signed Decree).
+2. **The GDPR part of the EU Digital Omnibus** (Commission proposal of November 2025, reportedly
    COM(2025) 837). Its content and status as of December 2026 come only from secondary sources;
    no adopted amending act was found in the OJ metadata.
 4. **Commission guidelines under AI Act Art. 6(5)** (high-risk classification examples): whether
