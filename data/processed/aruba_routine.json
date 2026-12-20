@@ -1,0 +1,120 @@
+{
+  "source": "training days only",
+  "n_train_days": 66,
+  "train_day_range": [
+    "2010-11-04",
+    "2011-01-08"
+  ],
+  "activities": {
+    "Bed_to_Toilet": {
+      "instances": 69,
+      "instances_per_day": 1.045,
+      "median_start": "05:14",
+      "start_iqr": [
+        "03:23",
+        "06:04"
+      ],
+      "median_duration_min": 2.7
+    },
+    "Eating": {
+      "instances": 107,
+      "instances_per_day": 1.621,
+      "median_start": "12:36",
+      "start_iqr": [
+        "10:00",
+        "15:57"
+      ],
+      "median_duration_min": 7.8
+    },
+    "Enter_Home": {
+      "instances": 152,
+      "instances_per_day": 2.303,
+      "median_start": "15:00",
+      "start_iqr": [
+        "13:13",
+        "16:08"
+      ],
+      "median_duration_min": 0.1
+    },
+    "Housekeeping": {
+      "instances": 29,
+      "instances_per_day": 0.439,
+      "median_start": "12:23",
+      "start_iqr": [
+        "10:37",
+        "14:47"
+      ],
+      "median_duration_min": 11.2
+    },
+    "Leave_Home": {
+      "instances": 150,
+      "instances_per_day": 2.273,
+      "median_start": "12:35",
+      "start_iqr": [
+        "11:21",
+        "14:58"
+      ],
+      "median_duration_min": 0.1
+    },
+    "Meal_Preparation": {
+      "instances": 375,
+      "instances_per_day": 5.682,
+      "median_start": "09:11",
+      "start_iqr": [
+        "06:16",
+        "12:49"
+      ],
+      "median_duration_min": 5.4
+    },
+    "Relax": {
+      "instances": 850,
+      "instances_per_day": 12.879,
+      "median_start": "19:24",
+      "start_iqr": [
+        "16:20",
+        "22:09"
+      ],
+      "median_duration_min": 18.5
+    },
+    "Respirate": {
+      "instances": 3,
+      "instances_per_day": 0.045,
+      "median_start": "12:01",
+      "start_iqr": [
+        "09:33",
+        "13:48"
+      ],
+      "median_duration_min": 1.7
+    },
+    "Sleeping": {
+      "instances": 141,
+      "instances_per_day": 2.136,
+      "median_start": "00:10",
+      "start_iqr": [
+        "22:40",
+        "00:54"
+      ],
+      "median_duration_min": 218.2
+    },
+    "Wash_Dishes": {
+      "instances": 30,
+      "instances_per_day": 0.455,
+      "median_start": "18:58",
+      "start_iqr": [
+        "15:52",
+        "21:45"
+      ],
+      "median_duration_min": 5.0
+    },
+    "Work": {
+      "instances": 66,
+      "instances_per_day": 1.0,
+      "median_start": "15:37",
+      "start_iqr": [
+        "13:07",
+        "17:42"
+      ],
+      "median_duration_min": 9.4
+    }
+  }
+}

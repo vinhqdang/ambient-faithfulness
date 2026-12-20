@@ -225,3 +225,6 @@ __marimo__/
 # Project data
 data/raw/
 results/cache/*.lock
+
+# Derived data (rebuilt by `python -m harfaith build-windows`)
+data/processed/aruba_train_windows.jsonl

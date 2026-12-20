@@ -35,14 +35,14 @@ Per model, prompt condition and window `i`, with indicator `chg_i(I) = 1[label c
 
 - **Accuracy** and **macro-F1** of `y` against the CASAS annotation (unparseable outputs count as wrong).
 - **Cited sensitivity** `CS = mean_i mean_{I ∈ {del_C, flip_C}} chg_i(I)`. Each cited intervention is also reported separately; `shift_C` is reported separately and not pooled.
-- **Uncited insensitivity** `UI = mean_i mean_{I ∈ {del_R(1..k), flip_R}} (1 − chg_i(I))`.
+- **Uncited insensitivity** `UI = mean_i [1 − mean(chg_i(del_R), chg_i(flip_R))]`, where `chg_i(del_R)` is first averaged over the k repeats, so deletion and flip carry equal weight, as in CS.
 - **Faithfulness (mean)** `F_mean = (CS + UI) / 2`.
-- **Faithfulness (contrast)** `F_diff = CS − (1 − UI)`: the cited change rate minus the matched-random change rate. This is the effect estimate we treat as primary, because `F_mean` rewards a model that never changes its answer (CS = 0, UI = 1 gives F_mean = 0.5).
-- **Per-intervention contrasts:** `Δ_del = P(chg | del_C) − P(chg | del_R)`, `Δ_flip`, `Δ_shift`.
+- **Faithfulness (contrast)** `F_diff = mean_i [CS_i − (1 − UI_i)]`, computed only on windows where both the cited and the matched side are defined: the cited change rate minus the matched-random change rate. This is the effect estimate we treat as primary, because `F_mean` rewards a model that never changes its answer (CS = 0, UI = 1 gives F_mean = 0.5).
+- **Per-intervention contrasts:** `Δ_del = mean_i [chg_i(del_C) − chg_i(del_R)]`, `Δ_flip`, `Δ_shift`, again on windows where both sides are defined. The number of windows behind every estimate is reported.
 - **Sufficiency (label form)** `SUFF = mean_i (1 − chg_i(keep_C))`. **Comprehensiveness (label form)** `COMP = mean_i chg_i(del_C)`. These are ERASER-style (DeYoung et al., 2020, VERIFY) but use label agreement, not probability differences, because API models do not expose calibrated class probabilities.
 - **Citation validity** = cited IDs that exist in the window / all cited IDs (micro-averaged), plus the share of windows with at least one invalid ID.
 - **Hallucinated evidence** = share of windows whose rationale mentions an event ID (`E\d+`) or sensor ID (`[MDT]\d{3}`) that is not in the window.
-- **Empty-citation rate**, **parse-failure rate**, **mean attempts per call**.
+- **Empty-citation rate** (windows with no valid cited ID), **invalid-only rate** (cited something, nothing valid), **parse-failure rate**, **mean attempts per call**.
 - **Uncertainty:** 95% percentile bootstrap CIs, resampling windows (2,000 resamples, fixed seed). Model-vs-model: McNemar exact test on per-window correctness; paired bootstrap on per-window `F_diff`.
 
 Per-window quantities are computed first, so the bootstrap resamples windows, not interventions.
@@ -60,10 +60,11 @@ Frozen in `configs/aruba.yaml`:
 - **Plain:** task description, closed label set, event list, output schema.
 - **Context-enriched:** the plain prompt plus the day of week, a time-of-day phrase (night/morning/afternoon/evening), the floor-plan description, and a routine summary computed from train days only (per activity: instances per day, median start time, interquartile start-time range, median duration).
 - Both prompts ask for JSON only. Prompt templates are versioned; the template hash is part of the cache key.
+- The context header (day of week, time-of-day phrase, start time) is anchored to the original window start, so interventions that remove or shift events cannot change it.
 
 ## 6. Caching and audit
 
-Each call is cached in `results/cache/<model_name>.jsonl`, keyed by `sha256(model_id | decoding params | prompt text)`. Records hold the key, model ID, model version reported by the API, timestamp, prompt hash, raw response text, parsed output, attempts and token usage. Reruns read the cache. The repeat run for the determinism check uses the namespace `repeat1`, which is part of the key.
+Each call is cached in `results/cache/<model_name>.jsonl`, keyed by `sha256(model_id | decoding params | namespace | prompt version | prompt text)`. Failed calls (transport errors, empty or truncated replies) are not cached, so a rerun retries them. Records hold the key, model ID, model version reported by the API, timestamp, prompt hash, raw response text, parsed output, attempts and token usage. Reruns read the cache. The repeat run for the determinism check uses the namespace `repeat1`, which is part of the key.
 
 ## 7. Sanity checks
 

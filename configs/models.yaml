@@ -1,5 +1,5 @@
 # Models for the pilot. Exact IDs and model versions returned by the API are recorded with every cached response.
-decoding: {temperature: 0.0, seed: 7, max_output_tokens: 2048}
+decoding: {temperature: 0.0, seed: 7, max_output_tokens: 8192}
 models:
   - {name: gemma-4-26b-a4b, provider: gemini, model_id: gemma-4-26b-a4b-it, open_weight: true}
   - {name: gemma-4-31b, provider: gemini, model_id: gemma-4-31b-it, open_weight: true}
