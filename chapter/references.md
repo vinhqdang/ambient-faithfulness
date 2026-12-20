@@ -49,7 +49,7 @@ Sivaroopan, N., Karunarathna, H., Madarasingha, C., Jayasumana, A., & Thilakarat
 
 Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. In *Proceedings of the 37th International Conference on Neural Information Processing Systems* (Article 3275, pp. 74952–74965). https://dl.acm.org/doi/10.5555/3666122.3669397
 
-Wachter, S., Mittelstadt, B., & Russell, C. (2018). Counterfactual explanations without opening the black box: Automated decisions and the GDPR. *Harvard Journal of Law & Technology, 31*(2), 841–[check: last page]. https://arxiv.org/abs/1711.00399
+Wachter, S., Mittelstadt, B., & Russell, C. (2018). Counterfactual explanations without opening the black box: Automated decisions and the GDPR. *Harvard Journal of Law & Technology, 31*(2), 841–887. https://arxiv.org/abs/1711.00399
 
 Zou, Q., Yan, Z., Xu, Z., Gao, K., Xiao, J., & Jiang, Y. (2026). *SmartBench: Evaluating LLMs in smart homes with anomalous device states and behavioral contexts* (arXiv:2603.06636). arXiv. https://doi.org/10.48550/arXiv.2603.06636
 
