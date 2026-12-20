@@ -35,3 +35,18 @@ Method: every arXiv ID from the project spec (§10) was resolved through the arX
 ## Not yet checked
 
 HARGPT (Ji et al., 2024); LLaSA; Haresamudram et al., IMWUT 2025; Pearl, *Causality* (2nd ed., 2009); the CASAS dataset citation (Cook, Zenodo, doi 10.5281/zenodo.17180309, CC-BY-4.0, is confirmed; also check the original Aruba publication the CASAS site asks users to cite).
+
+## Second pass (2026-12-20): claim checks for Sections 1–3
+
+Abstracts of every arXiv source cited in `chapter/sections_1-3.md` were re-read through the arXiv API. Claims in the chapter are limited to what each abstract states:
+- Civitarese et al. 2024: zero-shot ADL recognition from textual sensor representations, with few-shot prompting as an option, on two public datasets.
+- Dhekane & Ploetz 2025: they name privacy invasion, reliance on an external service, and inconsistent predictions across model versions as risks of prompting.
+- Arrotta et al. 2024 (ContextGPT); Shi et al. 2026 (TRACE: contextual priors, temporally coherent predictions); Li et al. 2024 (SensorLLM); Sivaroopan et al. 2025 (RAG-HAR); Li et al. 2025 (ZARA: direct LLM use on numerical time series "often leads to hallucinations and weak grounding").
+- Bian et al. 2026: LLM integration for reasoning, annotation and human-AI interaction is one of three trajectories. Ferrara 2024: interpretability among the key challenges.
+- Fiori et al. 2026 (GNN-XAR): explainable GNN for smart-home HAR. Fiori et al. 2025: rule-based explanations are rigid and not scalable.
+- Zou et al. 2026 (SmartBench): 13 LLMs; 66.1% and 57.8% for the best model in the abstract. Reichman et al. 2025 (SensorQA): gap to optimal QA performance.
+- Turpin et al. 2023: biasing features unmentioned in CoT; BIG-Bench Hard. Lanham et al. 2023: interventions on CoT; variation across tasks; larger models less faithful on most tasks. Jacovi & Goldberg 2020: plausibility vs faithfulness; graded faithfulness. DeYoung et al. 2020: sufficiency and comprehensiveness.
+- Wachter et al.: Harvard JOLT 31(2), 2018 (repository record); pages not confirmed.
+- Pearl (2009), *Causality*, 2nd ed., Cambridge University Press, doi 10.1017/CBO9780511803161 (Crossref).
+- Cook (2025a) Zenodo 17180309, published 2025-09-23; Cook (2025b) Zenodo 15708568 (floor plans), 2025-06-20 (Zenodo API).
+- Not cited, so still unchecked: HARGPT, LLaSA, Haresamudram et al.
