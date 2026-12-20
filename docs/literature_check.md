@@ -52,3 +52,4 @@ Abstracts of every arXiv source cited in `chapter/sections_1-3.md` were re-read 
 - Not cited, so still unchecked: HARGPT, LLaSA, Haresamudram et al.
 - ERASER full text (arXiv 1911.03429v2, §4.2) checked: defines comprehensiveness (were all features needed selected; contrast examples with rationale removed) and sufficiency (do rationales alone carry enough signal), following Yu et al. (2019).
 - Shi et al. (TRACE): published in PACM IMWUT 10(4), 1–50 (2026), doi 10.1145/3857956 (arXiv v3 page supplied by the author; Crossref metadata, which gives 'Gonzalez, Rosemarie Santa' and 'Ploetz').
+- Cook, Crandall, Thomas & Krishnan (2013), CASAS: A smart home in a box, Computer 46(7), 62–69, doi 10.1109/MC.2012.328: the citation the Zenodo record 17180309 asks users to give (record page supplied by the author; Crossref metadata). The record also states that activities were labelled by an external annotator.

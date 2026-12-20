@@ -15,6 +15,8 @@ Bian, S., Liu, M., Ray, L. S. S., Zhou, B., Guo, B., Yu, Z., Ploetz, T., Lukowic
 
 Civitarese, G., Fiori, M., Choudhary, P., & Bettini, C. (2024). *Large language models are zero-shot recognizers for activities of daily living* (arXiv:2407.01238). arXiv. https://doi.org/10.48550/arXiv.2407.01238
 
+Cook, D. J., Crandall, A. S., Thomas, B. L., & Krishnan, N. C. (2013). CASAS: A smart home in a box. *Computer, 46*(7), 62–69. https://doi.org/10.1109/MC.2012.328
+
 Cook, D. (2025a). *CASAS smart home dataset (aruba, cairo, milan, tulum) - free living, motion, door, temperature, activity labels* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.17180309
 
 Cook, D. (2025b). *CASAS smart home dataset - free living, motion, door, activity labels* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.15708568
