@@ -1,6 +1,29 @@
-# Models for the pilot. Exact IDs and model versions returned by the API are recorded with every cached response.
+# Models for the pilot, served through OpenRouter. Each model is pinned to one host provider
+# (no fallbacks), so every call runs the same weights and quantisation: bf16 for Gemma 4 26B;
+# fp8 for Gemma 4 31B, because its only bf16 host rejects the request parameters (JSON mode, seed).
+# The served model and provider are recorded with every cached response.
 decoding: {temperature: 0.0, seed: 7, max_output_tokens: 8192}
 models:
-  - {name: gemma-4-26b-a4b, provider: gemini, model_id: gemma-4-26b-a4b-it, open_weight: true}
-  - {name: gemma-4-31b, provider: gemini, model_id: gemma-4-31b-it, open_weight: true}
-  - {name: gemini-3.5-flash-lite, provider: gemini, model_id: gemini-3.5-flash-lite, open_weight: false}
+  - name: gemma-4-26b-a4b
+    provider: openai_compat
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model_id: google/gemma-4-26b-a4b-it
+    open_weight: true
+    extra_body: {provider: {order: [coreweave/bf16], allow_fallbacks: false}}
+  - name: gemma-4-31b
+    provider: openai_compat
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model_id: google/gemma-4-31b-it
+    open_weight: true
+    extra_body: {provider: {order: [deepinfra/fp8], allow_fallbacks: false}}
+  - name: gemini-3.5-flash-lite
+    provider: openai_compat
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model_id: google/gemini-3.5-flash-lite
+    open_weight: false
+    extra_body: {provider: {order: [google-ai-studio], allow_fallbacks: false}}
+# Earlier dev smoke tests and the first dry run used the Gemini API directly (free tier);
+# those outputs are kept under results/smoke/ and results/dryrun_gemini_api/ and are not used in the analysis.

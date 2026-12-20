@@ -68,6 +68,7 @@ class ModelSpec:
     open_weight: bool = False
     base_url: str | None = None
     api_key_env: str | None = None
+    extra_body: dict | None = None
 
 
 def load_models(path: str | Path = "configs/models.yaml") -> tuple[dict[str, Any], dict[str, ModelSpec]]:
@@ -82,6 +83,7 @@ def load_models(path: str | Path = "configs/models.yaml") -> tuple[dict[str, Any
             open_weight=bool(entry.get("open_weight", False)),
             base_url=entry.get("base_url"),
             api_key_env=entry.get("api_key_env"),
+            extra_body=entry.get("extra_body"),
         )
         if spec.name in models:
             raise ValueError(f"duplicate model name {spec.name}")

@@ -201,8 +201,12 @@ class OpenAICompatProvider:
         *,
         base_url: str,
         api_key_env: str,
+        extra_body: dict[str, Any] | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
+        self.extra_body = dict(extra_body or {})
+        # Routing and other request options change what is served, so they are part of the cache identity.
+        self.cache_id = model_id + ("|" + json.dumps(self.extra_body, sort_keys=True) if self.extra_body else "")
         key = os.environ.get(api_key_env or "")
         if not key:
             raise LLMError(f"environment variable {api_key_env!r} is not set")
@@ -218,7 +222,10 @@ class OpenAICompatProvider:
             "temperature": decoding["temperature"],
             "seed": decoding["seed"],
             "max_tokens": decoding["max_output_tokens"],
+            "response_format": {"type": "json_object"},
+            "usage": {"include": True},
         }
+        payload.update(self.extra_body)
         headers = {"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"}
         data = _post_json(f"{self._base}/chat/completions", headers, payload, sleep=self._sleep)
         choices = data.get("choices") or []
@@ -230,7 +237,7 @@ class OpenAICompatProvider:
             finish = first.get("finish_reason") or None
         return ProviderResponse(
             text=str(text),
-            model_version=data.get("model"),
+            model_version=f"{data.get('model')}@{data.get('provider')}" if data.get("provider") else data.get("model"),
             usage=data.get("usage") or {},
             raw=data,
             finish_reason=str(finish) if finish else None,
@@ -256,7 +263,11 @@ def make_provider(spec: ModelSpec, sleep: Callable[[float], None] = time.sleep) 
         if not spec.base_url:
             raise LLMError(f"model {spec.name} needs base_url")
         return OpenAICompatProvider(
-            spec.model_id, base_url=spec.base_url, api_key_env=spec.api_key_env or "", sleep=sleep
+            spec.model_id,
+            base_url=spec.base_url,
+            api_key_env=spec.api_key_env or "",
+            extra_body=spec.extra_body,
+            sleep=sleep,
         )
     raise LLMError(f"unknown provider {spec.provider!r} for model {spec.name}")
 
@@ -530,7 +541,7 @@ class LLMRunner:
     def cache_key(self, prompt: str) -> str:
         payload = "|".join(
             [
-                str(self.provider.model_id),
+                str(getattr(self.provider, "cache_id", self.provider.model_id)),
                 json.dumps(self.decoding, sort_keys=True),
                 self.namespace,
                 self.prompt_version,
