@@ -41,7 +41,7 @@ Pearl, J. (2009). *Causality* (2nd ed.). Cambridge University Press. https://doi
 
 Reichman, B., Yu, X., Hu, L., Truxal, J., Jain, A., Chandrupatla, R., Rosing, T. Š., & Heck, L. (2025). *SensorQA: A question answering benchmark for daily-life monitoring* (arXiv:2501.04974). arXiv. https://doi.org/10.48550/arXiv.2501.04974
 
-Shi, Y., Balasubramanian, A., Herring, J., Li, J., Macias Romero, J., Gonzalez, R. S., Mishra, V., Rozga, A., Tan, X. Z., & Plötz, T. (2026). *TRACE: Temporal reasoning over context and evidence for activity recognition in smart homes* (arXiv:2605.02841). arXiv. https://doi.org/10.48550/arXiv.2605.02841 [check: spelling of two author names]
+Shi, Y., Balasubramanian, A., Herring, J., Li, J., Macias Romero, J., Gonzalez, R. S., Mishra, V., Rozga, A., Tan, X. Z., & Ploetz, T. (2026). TRACE: Temporal reasoning over context and evidence for activity recognition in smart homes. *Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies, 10*(4), 1–50. https://doi.org/10.1145/3857956
 
 Sivaroopan, N., Karunarathna, H., Madarasingha, C., Jayasumana, A., & Thilakarathna, K. (2025). *RAG-HAR: Retrieval augmented generation-based human activity recognition* (arXiv:2512.08984). arXiv. https://doi.org/10.48550/arXiv.2512.08984
 

@@ -51,3 +51,4 @@ Abstracts of every arXiv source cited in `chapter/sections_1-3.md` were re-read 
 - Cook (2025a) Zenodo 17180309, published 2025-09-23; Cook (2025b) Zenodo 15708568 (floor plans), 2025-06-20 (Zenodo API).
 - Not cited, so still unchecked: HARGPT, LLaSA, Haresamudram et al.
 - ERASER full text (arXiv 1911.03429v2, §4.2) checked: defines comprehensiveness (were all features needed selected; contrast examples with rationale removed) and sufficiency (do rationales alone carry enough signal), following Yu et al. (2019).
+- Shi et al. (TRACE): published in PACM IMWUT 10(4), 1–50 (2026), doi 10.1145/3857956 (arXiv v3 page supplied by the author; Crossref metadata, which gives 'Gonzalez, Rosemarie Santa' and 'Ploetz').
