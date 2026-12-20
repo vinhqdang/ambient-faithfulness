@@ -78,6 +78,14 @@ def window_table(calls: pd.DataFrame) -> pd.DataFrame:
     halluc = orig["halluc_eid"].fillna(False).astype(bool) | orig["halluc_sensor"].fillna(False).astype(bool)
     wt["halluc"] = (halluc & ok).astype(float)
 
+    # Amendment 2 selectivity, from the original output. n_events is the number of events the model saw.
+    if "n_events" not in orig.columns:
+        raise ValueError("call records lack n_events; rerun the cell to regenerate them")
+    n_ev = orig["n_events"].astype(float)
+    wt["n_events"] = n_ev.where(ok)
+    wt["sel_w"] = (1.0 - n_val / n_ev).where(ok & (n_ev > 0))
+    wt["nonselective_w"] = ((n_val == n_ev) & (n_ev > 0)).astype(float).where(ok)
+
     made = calls[~undef]
     per = made.groupby("window_id").agg(
         calls_made=("code", "size"),
@@ -109,6 +117,13 @@ def window_table(calls: pd.DataFrame) -> pd.DataFrame:
     wt["delta_del_w"] = wt["chg_del_C"] - wt["chg_del_R"]
     wt["delta_flip_w"] = wt["chg_flip_C"] - wt["chg_flip_R"]
     wt["delta_shift_w"] = wt["chg_shift_C"] - wt["chg_shift_R"]
+
+    # Primary outcome (Amendment 2). Parsed windows that are non-selective (every event cited) or
+    # have no valid citation score 0: their citation carries no information about the label.
+    # Other parsed windows keep F_diff_w, which may be NaN if an intervention call failed.
+    # Unparsed windows stay NaN.
+    zero = ok & ((wt["nonselective_w"] == 1.0) | (n_val == 0))
+    wt["F_diff_all_w"] = wt["F_diff_w"].mask(zero, 0.0)
     return wt
 
 
@@ -178,6 +193,10 @@ def estimates(a: dict[str, np.ndarray]) -> dict[str, float]:
         "UI": ui,
         "F_mean": f_mean,
         "F_diff": _nanmean(a["F_diff_w"]),
+        "F_diff_all": _nanmean(a["F_diff_all_w"]),
+        "n_F_diff_all": _count(a["F_diff_all_w"]),
+        "SEL": _nanmean(a["sel_w"]),
+        "nonselective_rate": _nanmean(a["nonselective_w"]),
         "delta_del": _nanmean(a["delta_del_w"]),
         "delta_flip": _nanmean(a["delta_flip_w"]),
         "delta_shift": _nanmean(a["delta_shift_w"]),
@@ -200,9 +219,11 @@ def estimates(a: dict[str, np.ndarray]) -> dict[str, float]:
 
 
 DISPLAY_ORDER = (
-    "n_windows", "n_CS", "n_UI", "n_F_diff", "accuracy", "macro_f1", "F_diff", "CS", "UI", "F_mean",
+    "n_windows", "n_F_diff_all", "n_CS", "n_UI", "n_F_diff", "accuracy", "macro_f1",
+    "F_diff_all", "F_diff", "CS", "UI", "F_mean",
     "delta_del", "delta_flip", "delta_shift", "n_delta_del", "n_delta_flip", "n_delta_shift",
     "P_del_C", "P_del_R", "P_flip_C", "P_flip_R", "P_shift_C", "P_shift_R",
+    "SEL", "nonselective_rate",
     "SUFF", "COMP", "citation_validity", "windows_invalid_id", "hallucinated_evidence",
     "empty_citation_rate", "invalid_only_rate", "parse_failure_rate", "mean_attempts",
 )
@@ -278,7 +299,7 @@ def mcnemar_exact(correct_a: np.ndarray, correct_b: np.ndarray) -> dict[str, flo
 def paired_bootstrap_diff(
     wt_a: pd.DataFrame,
     wt_b: pd.DataFrame,
-    metric: str = "F_diff",
+    metric: str = "F_diff_all",
     *,
     n_boot: int = BOOT_N,
     seed: int = BOOT_SEED,

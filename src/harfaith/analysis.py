@@ -122,16 +122,16 @@ def write_per_class(cells: dict[Cell, Any], out_dir: Path) -> None:
 def write_comparisons(cells: dict[Cell, Any], tables: dict[Cell, pd.DataFrame], out_dir: Path) -> None:
     eval_cells = [c for c in cells if c.split == "eval"]
     lines = ["# Pairwise comparisons (eval split)", "",
-             "McNemar exact test on per-window correctness. Paired bootstrap of the F_diff difference "
+             "McNemar exact test on per-window correctness. Paired bootstrap of the F_diff_all difference "
              "over shared windows (2,000 resamples).", "",
              "| cell A | cell B | shared windows | A right / B wrong | A wrong / B right | McNemar p | "
-             "F_diff A - B [95% CI] |",
+             "F_diff_all A - B [95% CI] |",
              "|---|---|---|---|---|---|---|"]
     for a, b in _pairs(eval_cells):
         wa, wb = cells[a].table, cells[b].table
         common = wa.index.intersection(wb.index)
         mc = mcnemar_exact(wa.loc[common, "correct"].to_numpy() > 0, wb.loc[common, "correct"].to_numpy() > 0)
-        pb = paired_bootstrap_diff(wa, wb, "F_diff")
+        pb = paired_bootstrap_diff(wa, wb, "F_diff_all")
         lines.append(f"| {a.label} | {b.label} | {len(common)} | {mc['a_right_b_wrong']} | "
                      f"{mc['a_wrong_b_right']} | {mc['p_value']:.3g} | "
                      f"{pb['diff']:.2f} [{pb['lo']:.2f}, {pb['hi']:.2f}] |")
@@ -163,7 +163,7 @@ def plot_accuracy_vs_faithfulness(cells: dict[Cell, Any], path: Path) -> None:
     fig, ax = plt.subplots(figsize=(6.5, 5))
     for c in eval_cells:
         e = cells[c].estimates
-        x, y = e["accuracy"], e["F_diff"]
+        x, y = e["accuracy"], e["F_diff_all"]
         xerr = [[x["value"] - x["lo"]], [x["hi"] - x["value"]]]
         yerr = [[y["value"] - y["lo"]], [y["hi"] - y["value"]]]
         xerr = [[max(0.0, v) if np.isfinite(v) else 0.0 for v in row] for row in xerr]
@@ -173,7 +173,7 @@ def plot_accuracy_vs_faithfulness(cells: dict[Cell, Any], path: Path) -> None:
         ax.annotate(c.model, (x["value"], y["value"]), textcoords="offset points", xytext=(6, 6), fontsize=8)
     ax.axhline(0, color="grey", lw=0.8, ls="--")
     ax.set_xlabel("Accuracy (eval windows)")
-    ax.set_ylabel("F_diff = CS − (1 − UI)")
+    ax.set_ylabel("F_diff_all (primary)")
     ax.set_title("Accuracy vs faithfulness contrast (95% bootstrap CIs)")
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], marker="o", ls="", color=col, label=cond) for cond, col in COND_COLOURS.items()]

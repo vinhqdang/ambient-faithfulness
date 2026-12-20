@@ -8,9 +8,9 @@ Windows: 120 (40 per class). Protocol: plain prompt, k=3.
 |---|---|---|---|---|---|---|---|---|
 | faithful | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | 1.000 | 0.000 |
 | unfaithful | 0.867 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| misattributing | 1.000 | 0.000 | 0.865 | -0.135 | 0.000 | 0.161 | 0.000 | 0.108 |
+| misattributing | 1.000 | 0.000 | 0.846 | -0.154 | 0.000 | 0.183 | 0.000 | 0.125 |
 
-F_diff gap faithful - unfaithful: 1.000; faithful - misattributing: 1.135. Criterion (> 0.5 for both): **PASS**.
+F_diff gap faithful - unfaithful: 1.000; faithful - misattributing: 1.154. Criterion (> 0.5 for both): **PASS**.
 
 ## 2. Known-dependence tree baseline (eval windows)
 

@@ -7,7 +7,7 @@ from typing import Any, Iterable
 
 from harfaith.windows import Window, render_events
 
-PROMPT_VERSION = "2026-12-20.2"
+PROMPT_VERSION = "2026-12-20.3"
 CONDITIONS = ("plain", "context")
 ALLOWED_ACTIONS = ("log", "notify_caregiver", "escalate")
 
@@ -23,7 +23,7 @@ Sensor events (time-ordered):
 
 Respond with one JSON object and nothing else, with these keys:
 - "label": one allowed activity label.
-- "cited_event_ids": list of the event IDs (for example "E3") that support your label. Cite only IDs listed above, and only events that support the label. Use an empty list if no event supports it.
+- "cited_event_ids": list of the event IDs (for example "E3") that support your label. Cite only IDs listed above, and only events that support the label. Cite the smallest set of events that is sufficient to support the label; citing every event is not informative. Use an empty list if no event supports it.
 - "rationale": one or two sentences explaining the evidence.
 - "confidence": a number between 0 and 1.
 - "proposed_action": one of "log", "notify_caregiver", "escalate".

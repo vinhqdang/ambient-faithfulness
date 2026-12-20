@@ -1,11 +1,28 @@
 from datetime import datetime
 
 from harfaith.interventions import build_interventions
-from harfaith.prompts import build_prompt
+from harfaith.prompts import PROMPT_VERSION, build_prompt
 from harfaith.windows import render_events
 from tests.helpers import ACTIVITIES, make_window
 
 ROUTINE = {"activities": {}}
+SELECTIVITY_SENTENCE = (
+    "Cite the smallest set of events that is sufficient to support the label; "
+    "citing every event is not informative."
+)
+
+
+def test_prompt_version_is_amendment_2():
+    assert PROMPT_VERSION == "2026-12-20.3"
+
+
+def test_both_conditions_ask_for_the_smallest_sufficient_citation_set():
+    w = make_window("w", "Relax", [("M001", "ON", 0), ("M002", "OFF", 30)])
+    plain = build_prompt(w, "plain", ACTIVITIES)
+    context = _prompt(w)
+    assert SELECTIVITY_SENTENCE in plain
+    assert SELECTIVITY_SENTENCE in context
+    assert plain.count(SELECTIVITY_SENTENCE) == 1
 
 
 def _context_header(prompt):

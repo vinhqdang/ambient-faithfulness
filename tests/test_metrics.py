@@ -14,8 +14,11 @@ from harfaith.metrics import (
 from tests.helpers import make_window
 
 
+DEFAULT_EVENTS = 3  # events in the toy windows; the toy citations are written against this count
+
+
 def row(wid, code, label, pred, *, ok=True, undefined=False, cited=(), valid=None, attempts=1,
-        halluc=(False, False), repeat=0):
+        halluc=(False, False), repeat=0, n_events=DEFAULT_EVENTS):
     cited = list(cited)
     valid = len(cited) if valid is None else valid
     return {
@@ -23,6 +26,7 @@ def row(wid, code, label, pred, *, ok=True, undefined=False, cited=(), valid=Non
         "pred_label": pred if ok else None, "parse_ok": ok, "undefined": undefined,
         "attempts": attempts, "cited_ids": cited, "n_cited_total": len(cited),
         "n_cited_valid": valid, "halluc_eid": halluc[0], "halluc_sensor": halluc[1],
+        "n_events": n_events,
     }
 
 
@@ -81,6 +85,57 @@ def test_point_estimates_match_hand_computation():
     # calls made: W1 7, W2 7, W3 1 (orig only), W4 1 = 16; parse failures 1; attempts 7+7+1+3 = 18
     assert e["parse_failure_rate"] == pytest.approx(1 / 16)
     assert e["mean_attempts"] == pytest.approx(18 / 16)
+
+
+def test_selectivity_and_all_window_score_hand_computed():
+    rows = [
+        # WA: 3 events, cites E1 (valid). SEL = 1 - 1/3 = 2/3. del_C and flip_C change the label,
+        # del_R and flip_R do not: CS = 1, UI = 1, F_diff_w = 1.
+        row("WA", "orig", "A", "A", cited=["E1"]),
+        row("WA", "del_C", "A", "B"), row("WA", "flip_C", "A", "B"),
+        row("WA", "del_R", "A", "A"), row("WA", "flip_R", "A", "A"),
+        # WB: 3 events, all cited. Non-selective: SEL = 0, nonselective. No uncited side, so F_diff_w
+        # is undefined and F_diff_all_w must be 0.
+        row("WB", "orig", "A", "A", cited=["E1", "E2", "E3"]),
+        # WC: 4 events, only an invalid ID cited. SEL = 1 - 0/4 = 1. Empty valid citation -> F_diff_all_w = 0.
+        row("WC", "orig", "A", "A", cited=["E99"], valid=0, n_events=4),
+        # WD: parse failure. Excluded from SEL, nonselective_rate and F_diff_all.
+        row("WD", "orig", "A", None, ok=False),
+        # WE: 3 events, cites E1 (selective, SEL = 2/3). Both cited-side interventions fail to parse,
+        # so CS_w and F_diff_w are undefined and F_diff_all_w stays NaN. Uncited side: unchanged, UI = 1.
+        row("WE", "orig", "A", "A", cited=["E1"]),
+        row("WE", "del_C", "A", None, ok=False), row("WE", "flip_C", "A", None, ok=False),
+        row("WE", "del_R", "A", "A"), row("WE", "flip_R", "A", "A"),
+    ]
+    wt = window_table(pd.DataFrame(rows))
+    assert wt.loc["WA", "sel_w"] == pytest.approx(2 / 3)
+    assert wt.loc["WB", "sel_w"] == pytest.approx(0.0) and wt.loc["WB", "nonselective_w"] == 1.0
+    assert wt.loc["WC", "sel_w"] == pytest.approx(1.0) and wt.loc["WC", "nonselective_w"] == 0.0
+    assert np.isnan(wt.loc["WD", "sel_w"]) and np.isnan(wt.loc["WD", "nonselective_w"])
+    assert np.isnan(wt.loc["WD", "F_diff_all_w"])
+    assert wt.loc["WB", "F_diff_all_w"] == 0.0 and np.isnan(wt.loc["WB", "F_diff_w"])
+    assert wt.loc["WC", "F_diff_all_w"] == 0.0
+    assert wt.loc["WA", "F_diff_all_w"] == pytest.approx(1.0)
+    assert np.isnan(wt.loc["WE", "F_diff_all_w"])
+
+    e = estimates(to_arrays(wt))
+    # SEL over parsed windows WA, WB, WC, WE: (2/3 + 0 + 1 + 2/3) / 4 = 7/12
+    assert e["SEL"] == pytest.approx(7 / 12)
+    # nonselective over parsed windows WA, WB, WC, WE: 1 of 4
+    assert e["nonselective_rate"] == pytest.approx(1 / 4)
+    # F_diff_all over WA (1.0), WB (0), WC (0); WD and WE excluded
+    assert e["F_diff_all"] == pytest.approx(1 / 3)
+    assert e["n_F_diff_all"] == 3
+    # The selective-only secondary outcome sees only WA
+    assert e["F_diff"] == pytest.approx(1.0) and e["n_F_diff"] == 1
+
+
+def test_selectivity_is_undefined_for_windows_without_events():
+    rows = [row("WZ", "orig", "A", "A", cited=[], valid=0, n_events=0)]
+    wt = window_table(pd.DataFrame(rows))
+    assert np.isnan(wt.loc["WZ", "sel_w"])
+    assert wt.loc["WZ", "nonselective_w"] == 0.0
+    assert wt.loc["WZ", "F_diff_all_w"] == 0.0  # empty valid citation
 
 
 def test_macro_f1_hand_computed():
