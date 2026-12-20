@@ -47,7 +47,7 @@ Shi, Y., Balasubramanian, A., Herring, J., Li, J., Macias Romero, J., Gonzalez, 
 
 Sivaroopan, N., Karunarathna, H., Madarasingha, C., Jayasumana, A., & Thilakarathna, K. (2025). *RAG-HAR: Retrieval augmented generation-based human activity recognition* (arXiv:2512.08984). arXiv. https://doi.org/10.48550/arXiv.2512.08984
 
-Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. In *Advances in Neural Information Processing Systems 36 (NeurIPS 2023)*. https://arxiv.org/abs/2305.04388 [check: pages]
+Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. In *Proceedings of the 37th International Conference on Neural Information Processing Systems* (Article 3275, pp. 74952–74965). https://dl.acm.org/doi/10.5555/3666122.3669397
 
 Wachter, S., Mittelstadt, B., & Russell, C. (2018). Counterfactual explanations without opening the black box: Automated decisions and the GDPR. *Harvard Journal of Law & Technology, 31*(2), 841–[check: last page]. https://arxiv.org/abs/1711.00399
 

@@ -54,3 +54,4 @@ Abstracts of every arXiv source cited in `chapter/sections_1-3.md` were re-read 
 - Shi et al. (TRACE): published in PACM IMWUT 10(4), 1–50 (2026), doi 10.1145/3857956 (arXiv v3 page supplied by the author; Crossref metadata, which gives 'Gonzalez, Rosemarie Santa' and 'Ploetz').
 - Cook, Crandall, Thomas & Krishnan (2013), CASAS: A smart home in a box, Computer 46(7), 62–69, doi 10.1109/MC.2012.328: the citation the Zenodo record 17180309 asks users to give (record page supplied by the author; Crossref metadata). The record also states that activities were labelled by an external annotator.
 - Wachter et al. 2018: Harv. J. L. & Tech. 31(2), Spring 2018; first page 841 (page 2 of the article PDF is numbered 842, screenshot supplied by the author). Last page not yet confirmed.
+- Turpin et al. 2023: NeurIPS 2023 proceedings (ACM DL record supplied by the author), Article 3275, pp. 74952–74965, https://dl.acm.org/doi/10.5555/3666122.3669397.
