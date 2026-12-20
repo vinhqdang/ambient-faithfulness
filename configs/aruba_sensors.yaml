@@ -1,0 +1,54 @@
+# Sensor-to-location map for CASAS Aruba.
+# Source: floor plan in the CASAS Zenodo record 10.5281/zenodo.15708568 (floorplans/aruba.jpg,
+# copied to docs/figures/aruba_floorplan_casas.jpg). The scan is low resolution; entries with
+# uncertain: true could not be read with confidence and are mapped to the nearest room or to
+# "hallway". VERIFY against a higher-resolution plan before final runs.
+# The map was made from the floor plan only. Activity labels were NOT used to assign rooms,
+# because that would leak label information into the model input.
+dataset: aruba
+sensors:
+  M001: {type: motion, location: bedroom}
+  M002: {type: motion, location: bedroom}
+  M003: {type: motion, location: bedroom (bed)}
+  M004: {type: motion, location: bedroom (door to bathroom)}
+  M005: {type: motion, location: bedroom}
+  M006: {type: motion, location: hallway (bedroom entrance), uncertain: true}
+  M007: {type: motion, location: bedroom (area sensor)}
+  M008: {type: motion, location: living room, uncertain: true}
+  M009: {type: motion, location: living room}
+  M010: {type: motion, location: living room}
+  M011: {type: motion, location: front door entrance}
+  M012: {type: motion, location: living room}
+  M013: {type: motion, location: kitchen, uncertain: true}
+  M014: {type: motion, location: dining area}
+  M015: {type: motion, location: kitchen}
+  M016: {type: motion, location: kitchen (back door)}
+  M017: {type: motion, location: kitchen}
+  M018: {type: motion, location: hallway, uncertain: true}
+  M019: {type: motion, location: kitchen (area sensor)}
+  M020: {type: motion, location: living room (area sensor)}
+  M021: {type: motion, location: hallway}
+  M022: {type: motion, location: hallway}
+  M023: {type: motion, location: hallway (near office and bathroom), uncertain: true}
+  M024: {type: motion, location: bathroom (area sensor)}
+  M025: {type: motion, location: office}
+  M026: {type: motion, location: office (desk)}
+  M027: {type: motion, location: office (area sensor)}
+  M028: {type: motion, location: hallway (office door)}
+  M029: {type: motion, location: hallway (garage passage)}
+  M030: {type: motion, location: garage door entrance}
+  M031: {type: motion, location: closet off hallway, uncertain: true}
+  D001: {type: door, location: front door}
+  D002: {type: door, location: kitchen back door}
+  D003: {type: door, location: closet door, uncertain: true}
+  D004: {type: door, location: garage door}
+  T001: {type: temperature, location: bedroom}
+  T002: {type: temperature, location: living room}
+  T003: {type: temperature, location: kitchen}
+  T004: {type: temperature, location: hallway}
+  T005: {type: temperature, location: office}
+floorplan_description: >-
+  Single-storey home with one resident. The kitchen (with a back door) and the dining area are at the
+  north-west; the living room is at the south-west near the front door. A hallway runs through the
+  centre to the garage door (north), the office (north-east) and the bathroom (east). The bedroom is at
+  the south-east and connects to the bathroom.

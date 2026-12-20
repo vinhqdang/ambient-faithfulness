@@ -1,0 +1,23 @@
+# Window and split rules for the Aruba pilot. Frozen before any model output was inspected
+# (see docs/preregistration.md). Changing a value here invalidates cached results.
+dataset: aruba
+raw_path: data/raw/casas/aruba.txt
+sensor_map: configs/aruba_sensors.yaml
+source:
+  zenodo_record: 17180309
+  doi: 10.5281/zenodo.17180309
+  file: new_labeled_data.zip
+  md5: 86954063e1d2099d288f59227b19a749
+  licence: CC-BY-4.0
+windows:
+  unit: annotated_instance        # one window per begin/end-annotated activity instance
+  sensor_types: [motion, door]    # temperature sensors excluded
+  max_events: 40                  # keep the first 40 events of the instance
+  min_events: 3                   # drop instances with fewer events
+split:
+  rule: chronological_by_day
+  train_fraction: 0.30            # first 30% of calendar days: routine summary, dev windows, baseline training
+  dev_per_class: 5                # dev windows (prompt development) sampled from train days
+  eval_per_class: 50              # eval windows sampled from the remaining days (all if fewer)
+seed: 20261220
+activities: [Bed_to_Toilet, Eating, Enter_Home, Housekeeping, Leave_Home, Meal_Preparation, Relax, Respirate, Sleeping, Wash_Dishes, Work]
