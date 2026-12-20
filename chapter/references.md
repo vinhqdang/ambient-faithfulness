@@ -19,23 +19,23 @@ Cook, D. (2025a). *CASAS smart home dataset (aruba, cairo, milan, tulum) - free 
 
 Cook, D. (2025b). *CASAS smart home dataset - free living, motion, door, activity labels* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.15708568
 
-DeYoung, J., Jain, S., Rajani, N. F., Lehman, E., Xiong, C., Socher, R., & Wallace, B. C. (2020). ERASER: A benchmark to evaluate rationalized NLP models. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*. Association for Computational Linguistics. https://arxiv.org/abs/1911.03429 [check: pages and DOI]
+DeYoung, J., Jain, S., Rajani, N. F., Lehman, E., Xiong, C., Socher, R., & Wallace, B. C. (2020). ERASER: A benchmark to evaluate rationalized NLP models. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*. (pp. 4443–4458). Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.408
 
 Dhekane, S. G., & Ploetz, T. (2025). *Thou shalt not prompt: Zero-shot human activity recognition in smart homes via language modeling of sensor data & activities* (arXiv:2507.21964). arXiv. https://doi.org/10.48550/arXiv.2507.21964
 
-Ferrara, E. (2024). Large language models for wearable sensor-based human activity recognition, health monitoring, and behavioral modeling: A survey of early trends, datasets, and challenges. *Sensors, 24*(15), 5045. [check: DOI]
+Ferrara, E. (2024). Large language models for wearable sensor-based human activity recognition, health monitoring, and behavioral modeling: A survey of early trends, datasets, and challenges. *Sensors, 24*(15), 5045. https://doi.org/10.3390/s24155045
 
 Fiori, M., Civitarese, G., Choudhary, P., & Bettini, C. (2025). *Leveraging large language models for explainable activity recognition in smart homes: A critical evaluation* (arXiv:2503.16622). arXiv. https://doi.org/10.48550/arXiv.2503.16622
 
-Fiori, M., Mor, D., Civitarese, G., & Bettini, C. (2026). GNN-XAR: A graph neural network for explainable activity recognition in smart homes. In *Mobile and Ubiquitous Systems: Computing, Networking and Services (MobiQuitous 2024)* (Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, Vol. 634). Springer. https://arxiv.org/abs/2502.17999 [check: editors, pages, DOI]
+Fiori, M., Mor, D., Civitarese, G., & Bettini, C. (2026). GNN-XAR: A graph neural network for explainable activity recognition in smart homes. In *Mobile and Ubiquitous Systems: Computing, Networking and Services (MobiQuitous 2024)* (Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, Vol. 634, pp. 341–360). Springer. https://doi.org/10.1007/978-3-032-10554-7_19 [check: volume editors]
 
-Jacovi, A., & Goldberg, Y. (2020). Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness? In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*. Association for Computational Linguistics. https://arxiv.org/abs/2004.03685 [check: pages and DOI]
+Jacovi, A., & Goldberg, Y. (2020). Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness? In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*. (pp. 4198–4205). Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.386
 
 Lanham, T., Chen, A., Radhakrishnan, A., Steiner, B., Denison, C., Hernandez, D., Li, D., Durmus, E., Hubinger, E., Kernion, J., Lukošiūtė, K., Nguyen, K., Cheng, N., Joseph, N., Schiefer, N., Rausch, O., Larson, R., McCandlish, S., Kundu, S., . . . Perez, E. (2023). *Measuring faithfulness in chain-of-thought reasoning* (arXiv:2307.13702). arXiv. https://doi.org/10.48550/arXiv.2307.13702
 
 Li, Z., Chen, B., Xue, H., & Salim, F. D. (2025). *ZARA: Training-free motion time-series reasoning via evidence-grounded LLM agents* (arXiv:2508.04038). arXiv. https://doi.org/10.48550/arXiv.2508.04038
 
-Li, Z., Deldari, S., Chen, L., Xue, H., & Salim, F. D. (2024). *SensorLLM: Aligning large language models with motion sensors for human activity recognition* (arXiv:2410.10624). arXiv. https://doi.org/10.48550/arXiv.2410.10624 [check: EMNLP 2025 version]
+Li, Z., Deldari, S., Chen, L., Xue, H., & Salim, F. D. (2025). SensorLLM: Aligning large language models with motion sensors for human activity recognition. In *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing* (pp. 354–379). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.emnlp-main.19
 
 Pearl, J. (2009). *Causality* (2nd ed.). Cambridge University Press. https://doi.org/10.1017/CBO9780511803161
 
