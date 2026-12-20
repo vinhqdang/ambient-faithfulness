@@ -56,3 +56,4 @@ Abstracts of every arXiv source cited in `chapter/sections_1-3.md` were re-read 
 - Wachter et al. 2018: Harv. J. L. & Tech. 31(2), Spring 2018; first page 841 (page 2 of the article PDF is numbered 842, screenshot supplied by the author). Last page not yet confirmed.
 - Turpin et al. 2023: NeurIPS 2023 proceedings (ACM DL record supplied by the author), Article 3275, pp. 74952–74965, https://dl.acm.org/doi/10.5555/3666122.3669397.
 - Wachter et al. 2018: last page 887 (confirmed by the author); pages 841–887.
+- GNN-XAR volume editors (Springer page supplied by the author): A. Soylu, F. Liu, K. Mitra, Y. Zhang, T.-M. Grønli.

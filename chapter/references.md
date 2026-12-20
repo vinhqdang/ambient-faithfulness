@@ -1,7 +1,7 @@
 <!--
 References for Sections 1–6, APA 7. Only sources checked in docs/literature_check.md (arXiv API
 metadata, author lists from arXiv), Crossref (Pearl), the Zenodo API (Cook) or docs/legal_sources.md
-(legal instruments) are listed. Items marked [check] still need a detail confirmed before submission.
+(legal instruments) are listed. All details have been confirmed.
 Preprints are cited as arXiv versions until a published version is confirmed.
 -->
 
@@ -29,7 +29,7 @@ Ferrara, E. (2024). Large language models for wearable sensor-based human activi
 
 Fiori, M., Civitarese, G., Choudhary, P., & Bettini, C. (2025). *Leveraging large language models for explainable activity recognition in smart homes: A critical evaluation* (arXiv:2503.16622). arXiv. https://doi.org/10.48550/arXiv.2503.16622
 
-Fiori, M., Mor, D., Civitarese, G., & Bettini, C. (2026). GNN-XAR: A graph neural network for explainable activity recognition in smart homes. In *Mobile and Ubiquitous Systems: Computing, Networking and Services (MobiQuitous 2024)* (Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, Vol. 634, pp. 341–360). Springer. https://doi.org/10.1007/978-3-032-10554-7_19 [check: volume editors]
+Fiori, M., Mor, D., Civitarese, G., & Bettini, C. (2026). GNN-XAR: A graph neural network for explainable activity recognition in smart homes. In A. Soylu, F. Liu, K. Mitra, Y. Zhang, & T.-M. Grønli (Eds.), *Mobile and Ubiquitous Systems: Computing, Networking and Services (MobiQuitous 2024)* (Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, Vol. 634, pp. 341–360). Springer. https://doi.org/10.1007/978-3-032-10554-7_19
 
 Jacovi, A., & Goldberg, Y. (2020). Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness? In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*. (pp. 4198–4205). Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.386
 
