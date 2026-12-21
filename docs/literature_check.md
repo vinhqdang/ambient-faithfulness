@@ -71,3 +71,12 @@ Published versions found and cited instead of the arXiv preprint (titles and aut
 - Dhekane & Ploetz: UbiComp Companion 2025, 907–913, doi 10.1145/3714394.3756188.
 No published version found on Crossref (kept as arXiv): SmartBench (Zou et al.), Agnimo et al., Lanham et al.
 The chapter's claims about these works were checked against the arXiv abstracts. The published versions have the same titles and authors; their abstracts were not re-read.
+
+## Fourth pass (2026-12-21): expanded related work (Sections 2.3 and 3)
+
+30 sources were added. Each was checked against its Crossref record (authors, title, venue, volume, pages, DOI), or against the ACL Anthology, arXiv/DataCite, OpenReview or PMLR records when no Crossref record exists. Every claim made in the chapter was checked against the paper's abstract.
+- Faithfulness of LLM explanations: Atanasova et al. 2023; Siegel et al. 2024; Madsen et al. 2024; Parcalabescu & Frank 2024; Matton et al. 2025 (ICLR 2025, confirmed on OpenReview forum 4ub9gpx9xw); Agarwal et al. 2024 (arXiv); Lyu et al. 2024; Paul et al. 2024; Chen et al. 2025 (arXiv); Tutek et al. 2025; Gao et al. 2023; Wallat et al. 2025; Qi et al. 2024; Cohen-Wang et al. 2024.
+- Explainable and LLM-based HAR: DeXAR (Arrotta et al. 2022; the subtitle is in the Crossref subtitle field); X-CHAR (Jeyakumar et al. 2023; same); Das et al. 2023; Fiori et al. 2024 (UbiComp Companion; a different paper from Fiori et al. 2025, TIoT); SPARCE (Lang et al. 2023); Pellano et al. 2024; HARGPT (Ji et al. 2024); Xia et al. 2023 (arXiv); LLMSense (Ouyang & Srivastava 2024); LLM4HAR (Hong et al. 2025); AgentSense (Leng et al. 2026); TDOST (Thukral et al. 2025); Health-LLM (Kim et al. 2024, PMLR v248).
+- Explanation needs in care: van Leersum & Peine (AI & Society 41(2), cited as 2026; online first 2025-10-05); Mathur et al. 2026 (CHI). Crossref gives the last author as "D Mynatt, Elizabeth", which the chapter cites as E. D. Mynatt.
+- Open items: the ICANN 2023 volume editors for Lang et al. and the PMLR v248 editors for Kim et al. are not given. Kundu et al. 2026 (arXiv review) was considered and not cited.
+- Table 1 is built only from the abstracts. "Not described" means that the abstract does not describe the item.

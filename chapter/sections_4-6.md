@@ -22,13 +22,13 @@ An *intervention* $I$ maps $(W, C_{\mathrm{valid}})$ to an edited window $I(W)$.
 
 ## 4.2 Interventions
 
-Table 1 lists the seven interventions, and Figure 1 shows how they fit into the protocol. Three act on the cited events, one keeps only the cited events, and three act on a *matched* random subset of uncited events.
+Table 2 lists the seven interventions, and Figure 2 shows how they fit into the protocol. Three act on the cited events, one keeps only the cited events, and three act on a *matched* random subset of uncited events.
 
-![Protocol diagram](../results/figures/fig1_protocol.png)
+![Protocol diagram](../results/figures/fig2_protocol.png)
 
-**Figure 1.** The counterfactual faithfulness protocol. Each window is classified once. The cited events, and separately a matched subset of the uncited events $U$, are then edited; each edited window is sent again with the same prompt, and the label-change rates are compared. The keep_C intervention and the time shifts are reported separately and do not enter $F_{\mathrm{diff}}$.
+**Figure 2.** The counterfactual faithfulness protocol. Each window is classified once. The cited events, and separately a matched subset of the uncited events $U$, are then edited; each edited window is sent again with the same prompt, and the label-change rates are compared. The keep_C intervention and the time shifts are reported separately and do not enter $F_{\mathrm{diff}}$.
 
-**Table 1.** Interventions. Matched subsets have size $m = \min(\lvert C_{\mathrm{valid}}\rvert, \lvert U\rvert)$; $k$ is the number of random repeats of the matched deletion ($k = 3$).
+**Table 2.** Interventions. Matched subsets have size $m = \min(\lvert C_{\mathrm{valid}}\rvert, \lvert U\rvert)$; $k$ is the number of random repeats of the matched deletion ($k = 3$).
 
 | Code | Target | Operation | Expectation if the citation is faithful |
 |---|---|---|---|
@@ -63,6 +63,13 @@ A simple average $F_{\mathrm{mean}} = (\mathrm{CS} + \mathrm{UI})/2$ is easy to 
 $$F_{\mathrm{diff},i} = \mathrm{CS}_i - (1 - \mathrm{UI}_i),$$
 
 the cited change rate minus the matched-random change rate. It is zero when cited and uncited events matter equally and positive when the cited events matter more. The primary outcome, $F_{\mathrm{diff}}^{\mathrm{all}}$, averages $F_{\mathrm{diff},i}$ over every window with a parsed output; a window whose citation carries no information about what drove the label, because nothing valid or everything was cited, scores 0. Because CS and UI are averaged over different window sets, $F_{\mathrm{diff}}^{\mathrm{all}}$ is not equal to $\mathrm{CS} - (1-\mathrm{UI})$ computed from the column means. The same contrast restricted to windows with a defined baseline is a secondary outcome. We also report $\Delta_{\mathrm{del}}$, $\Delta_{\mathrm{flip}}$ and $\Delta_{\mathrm{shift}}$, each a cited change rate minus its matched counterpart.
+
+Figure 3 applies these definitions to two windows from the pilot described in Section 5. In the first, deleting or inverting the four cited events changes the label and no matched edit does, so the window scores $F_{\mathrm{diff}} = 1$. In the second, no edit changes the label, and the window scores 0 although its citation looks just as reasonable.
+
+![Worked example](../results/figures/fig3_worked_example.png)
+
+**Figure 3.** The protocol on two evaluation windows. Cited events are shaded. Each row of the lower table is one edited copy of the window sent with the same prompt. In (a) the window has four uncited events, so all three matched deletions remove the same events. Shift interventions are omitted because they do not enter $F_{\mathrm{diff}}$.
+<!-- data/processed/aruba_windows.jsonl; results/runs/gemma-4-26b-a4b__plain__eval.jsonl; results/runs/gemini-3.5-flash-lite__context__eval.jsonl -->
 
 Four further measures describe the citations themselves:
 
@@ -130,9 +137,9 @@ The protocol behaved as intended on the known cases.
 
 The tree's citations name every sensor it used, yet deleting or inverting them changes its prediction in only about half the windows. A likely reason is redundancy: when several events from the same sensor fall in a window, deleting the cited ones can leave the count the tree depends on on the same side of its threshold. We did not test this explanation directly.
 
-Table 2 gives the main outcomes.
+Table 3 gives the main outcomes.
 
-**Table 2.** Recognition and faithfulness on the evaluation set (442 windows per cell, 441 for Gemma 4 26B / plain; 95% bootstrap intervals over windows). CS is averaged over all parsed windows, UI over the 388–422 windows per cell with a defined matched baseline.
+**Table 3.** Recognition and faithfulness on the evaluation set (442 windows per cell, 441 for Gemma 4 26B / plain; 95% bootstrap intervals over windows). CS is averaged over all parsed windows, UI over the 388–422 windows per cell with a defined matched baseline.
 
 | Model / prompt | Accuracy | Macro-F1 | $F_{\mathrm{diff}}^{\mathrm{all}}$ | CS | UI | SEL | Non-selective |
 |---|---|---|---|---|---|---|---|
@@ -147,21 +154,26 @@ Table 2 gives the main outcomes.
 The citations were well formed. Citation validity was 1.00 to two decimals in every cell: 4 of 442 Gemma 4 26B windows (3 with the context prompt, 1 plain) contained one non-existent identifier, which was discarded. No rationale mentioned an event or sensor identifier absent from the window. After the selectivity request, the share of windows in which every event was cited was 5–12%. Self-reported confidence and proposed actions carried little information. Every model proposed *log* for every window, the expected answer for an evaluation set of routine activities, and mean confidence on wrong labels (0.82–0.89) was almost as high as on correct ones (0.86–0.91).
 <!-- results/tables/metrics.md; results/tables/sensitivity_matched_short.md (invalid IDs); results/tables/actions_confidence.md -->
 
-Cited evidence mattered, but only somewhat more than random evidence. $F_{\mathrm{diff}}^{\mathrm{all}}$ was positive with an interval excluding zero in all six cells, ranging from 0.06 to 0.21. Deletion carried most of the difference: $\Delta_{\mathrm{del}}$ was positive in every cell, while $\Delta_{\mathrm{flip}}$ was close to zero for Gemini 3.5 Flash Lite with the context prompt (0.01 [−0.02, 0.05]). For Gemma 4 26B with the plain prompt, deleting the cited events changed the label in 43% of windows, against 8% for matched random deletions; inverting them changed it in 18%, against 7%. Keeping only the cited events preserved the label in 85–99% of windows, while deleting them changed it in only 25–44%. The cited evidence was thus usually sufficient but often not necessary for the label.
+Cited evidence mattered, but only somewhat more than random evidence. $F_{\mathrm{diff}}^{\mathrm{all}}$ was positive with an interval excluding zero in all six cells, ranging from 0.06 to 0.21. Deletion carried most of the difference (Figure 4): $\Delta_{\mathrm{del}}$ was positive in every cell, while $\Delta_{\mathrm{flip}}$ was close to zero for Gemini 3.5 Flash Lite with the context prompt (0.01 [−0.02, 0.05]). For Gemma 4 26B with the plain prompt, deleting the cited events changed the label in 43% of windows, against 8% for matched random deletions; inverting them changed it in 18%, against 7%. Keeping only the cited events preserved the label in 85–99% of windows, while deleting them changed it in only 25–44%. The cited evidence was thus usually sufficient but often not necessary for the label.
 <!-- results/tables/metrics.md (delta_del, delta_flip, P_del_C, P_del_R, P_flip_C, P_flip_R, SUFF, COMP) -->
+
+![Label-change rates](../results/figures/fig4_change_rates.png)
+
+**Figure 4.** Share of evaluation windows in which the label changed when the cited events (squares) or a matched set of uncited events (circles) were deleted, inverted or moved by six hours, with 95% bootstrap intervals. The gap between the two markers is the per-intervention contrast; deletion and inversion enter $F_{\mathrm{diff}}$, time shifts do not.
+<!-- results/tables/metrics.csv (P_del_C, P_del_R, P_flip_C, P_flip_R, P_shift_C, P_shift_R) -->
 
 Matched-short windows made up 11–26% of the windows with a defined baseline, and the contrast was larger in them, as the design would lead one to expect. In an exploratory analysis that was not preregistered, $F_{\mathrm{diff}}$ over the remaining windows was 0.04–0.21, and its lower 95% bound stayed above zero in every cell (lowest: 0.02, Gemini 3.5 Flash Lite with context). Gemma 4 26B with the plain prompt remained the highest-scoring cell (0.21 [0.17, 0.25]).
 <!-- results/tables/sensitivity_matched_short.md -->
 
-Two evaluation windows illustrate what the numbers miss. The first is labelled *Bed_to_Toilet* at 05:30. Gemini 3.5 Flash Lite with the context prompt cited four of nine events: two activations and two deactivations of the sensor at the bedroom door to the bathroom. After those were deleted, the window still contained another ON/OFF pair from the same sensor, and the label did not change. The rationale also referred to the routine start time in the prompt header, which interventions do not edit, so redundant events and the header are two possible reasons why the label survived. In the second, a *Wash_Dishes* window, the same model stated that sensor M017 "corresponds to the sink area", whereas the prompt described M017 only as a kitchen sensor. The claim is plausible and uses a valid identifier, yet it is not in the input. Fiori et al. (2025) raise this risk, that a model may invent correlations to justify a prediction, although they did not observe fully fabricated explanations in their own experiments. Our hallucination count detects identifiers absent from the window, not attributes invented for identifiers that are present.
+Two evaluation windows illustrate what the numbers miss. The first, shown in Figure 3b, is labelled *Bed_to_Toilet* at 05:30. Gemini 3.5 Flash Lite with the context prompt cited four of nine events: two activations and two deactivations of the sensor at the bedroom door to the bathroom. After those were deleted, the window still contained another ON/OFF pair from the same sensor, and the label did not change. The rationale also referred to the routine start time in the prompt header, which interventions do not edit, so redundant events and the header are two possible reasons why the label survived. In the second, a *Wash_Dishes* window, the same model stated that sensor M017 "corresponds to the sink area", whereas the prompt described M017 only as a kitchen sensor. The claim is plausible and uses a valid identifier, yet it is not in the input. Fiori et al. (2025) raise this risk, that a model may invent correlations to justify a prediction, although they did not observe fully fabricated explanations in their own experiments. Our hallucination count detects identifiers absent from the window, not attributes invented for identifiers that are present.
 <!-- results/tables/failure_examples.md (aruba-001983, aruba-002055) -->
 
-Accuracy and faithfulness diverged. The context-enriched prompt lowered accuracy for Gemini 3.5 Flash Lite (0.80 to 0.67; McNemar $p = 2 \times 10^{-7}$) and Gemma 4 26B (0.78 to 0.65; $p = 7 \times 10^{-7}$) and left Gemma 4 31B unchanged ($p = 0.89$). For the two models whose accuracy fell, $F_{\mathrm{diff}}^{\mathrm{all}}$ fell by 0.08 [0.05, 0.12] and 0.07 [0.03, 0.11]. Under the plain prompt, no pairwise accuracy difference among the three models was significant ($p$ from 0.10 to 0.84), but faithfulness differed: Gemma 4 26B scored 0.06 [0.02, 0.11] higher than Gemini 3.5 Flash Lite and 0.05 [0.01, 0.09] higher than Gemma 4 31B. These comparisons are not corrected for multiplicity and should be read as tentative, but they suggest that the faithfulness contrast can separate models that accuracy does not (Figure 2).
+Accuracy and faithfulness diverged. The context-enriched prompt lowered accuracy for Gemini 3.5 Flash Lite (0.80 to 0.67; McNemar $p = 2 \times 10^{-7}$) and Gemma 4 26B (0.78 to 0.65; $p = 7 \times 10^{-7}$) and left Gemma 4 31B unchanged ($p = 0.89$). For the two models whose accuracy fell, $F_{\mathrm{diff}}^{\mathrm{all}}$ fell by 0.08 [0.05, 0.12] and 0.07 [0.03, 0.11]. Under the plain prompt, no pairwise accuracy difference among the three models was significant ($p$ from 0.10 to 0.84), but faithfulness differed: Gemma 4 26B scored 0.06 [0.02, 0.11] higher than Gemini 3.5 Flash Lite and 0.05 [0.01, 0.09] higher than Gemma 4 31B. These comparisons are not corrected for multiplicity and should be read as tentative, but they suggest that the faithfulness contrast can separate models that accuracy does not (Figure 5).
 <!-- results/tables/comparisons.md -->
 
-![Accuracy against faithfulness](../results/figures/fig2_accuracy_vs_faithfulness.png)
+![Accuracy against faithfulness](../results/figures/fig5_accuracy_vs_faithfulness.png)
 
-**Figure 2.** Accuracy against $F_{\mathrm{diff}}^{\mathrm{all}}$ on the 442 evaluation windows, with 95% bootstrap intervals on both axes. Filled markers: plain prompt; hollow markers: context prompt. The two Gemma 4 31B points nearly coincide. The diamond is the decision tree with known dependence, a single deterministic run shown without intervals.
+**Figure 5.** Accuracy against $F_{\mathrm{diff}}^{\mathrm{all}}$ on the 442 evaluation windows, with 95% bootstrap intervals on both axes. Filled markers: plain prompt; hollow markers: context prompt. The two Gemma 4 31B points nearly coincide. The diamond is the decision tree with known dependence, a single deterministic run shown without intervals.
 <!-- results/tables/metrics.csv; results/tables/sanity.md -->
 
 Under the plain prompt, moving the cited events by six hours had no more effect than moving random events ($\Delta_{\mathrm{shift}}$ between −0.01 and 0.02). Under the context prompt, $\Delta_{\mathrm{shift}}$ was 0.07–0.13. One reading is that the routine summary made the models rely more on the clock times of cited events. Another is that shifted events now conflicted with the unshifted header. The design does not separate the two.
@@ -185,9 +197,9 @@ An AAL agent that recognises activities is useful only if someone acts on what i
 
 ## 6.2 An authority ladder
 
-We propose that what an agent may do should depend on how faithful its explanations have been shown to be for that model, prompt and deployment (Table 3).
+We propose that what an agent may do should depend on how faithful its explanations have been shown to be for that model, prompt and deployment (Table 4).
 
-**Table 3.** Authority ladder. Thresholds are illustrative and require clinical and deployment validation.
+**Table 4.** Authority ladder. Thresholds are illustrative and require clinical and deployment validation.
 
 | Tier | Permitted action | Required evidence |
 |---|---|---|
@@ -199,12 +211,12 @@ We propose that what an agent may do should depend on how faithful its explanati
 
 The pilot offers two reference points for the thresholds. The planted faithful agent reached $F_{\mathrm{diff}} = 1.00$. The decision tree, whose citations name every feature it used, reached $F_{\mathrm{diff}}^{\mathrm{all}} = 0.42$ on the same windows (0.51 where the contrast is defined), plausibly because redundant events limit how often deleting cited evidence can change any classifier's output. Purely as an illustration we set $A = 0.4$, roughly the level a transparent classifier reached on these data. This is a reference value, not a standard. $B$ should be higher by an amount that depends on the relative costs of false and missed emergency calls, which the pilot does not measure.
 
-The highest lower bound in the pilot was 0.18 (Gemma 4 26B, plain prompt), so no tested configuration reaches Tier 2 (Figure 3). Every configuration meets the Tier 1 conditions on almost all outputs, so a cautious design could show explanations to caregivers on request, while alerts would still require a person to review the output first. The score belongs to a configuration, not to a model: Gemini 3.5 Flash Lite and Gemma 4 26B each lost 0.07–0.08 when the prompt changed, so a change of prompt, sensor layout or model version calls for a new measurement. Requiring a lower confidence bound on deployment data puts the burden of uncertainty on the party that wants more authority.
+The highest lower bound in the pilot was 0.18 (Gemma 4 26B, plain prompt), so no tested configuration reaches Tier 2 (Figure 6). Every configuration meets the Tier 1 conditions on almost all outputs, so a cautious design could show explanations to caregivers on request, while alerts would still require a person to review the output first. The score belongs to a configuration, not to a model: Gemini 3.5 Flash Lite and Gemma 4 26B each lost 0.07–0.08 when the prompt changed, so a change of prompt, sensor layout or model version calls for a new measurement. Requiring a lower confidence bound on deployment data puts the burden of uncertainty on the party that wants more authority.
 <!-- results/tables/metrics.md; results/tables/sanity.md -->
 
-![F_diff against the Tier 2 reference](../results/figures/fig3_fdiff_vs_threshold.png)
+![F_diff against the Tier 2 reference](../results/figures/fig6_fdiff_vs_threshold.png)
 
-**Figure 3.** $F_{\mathrm{diff}}^{\mathrm{all}}$ per configuration with 95% bootstrap intervals, ordered by lower bound, against the illustrative Tier 2 reference $A = 0.4$ (dashed) and the decision tree, 0.42 (dotted). Pilot intervals come from the evaluation windows, not from deployment data as Tier 2 requires.
+**Figure 6.** $F_{\mathrm{diff}}^{\mathrm{all}}$ per configuration with 95% bootstrap intervals, ordered by lower bound, against the illustrative Tier 2 reference $A = 0.4$ (dashed) and the decision tree, 0.42 (dotted). Pilot intervals come from the evaluation windows, not from deployment data as Tier 2 requires.
 <!-- results/tables/metrics.csv -->
 
 ## 6.3 The European Union
@@ -222,6 +234,20 @@ We read the instruments as they stand on 20 December 2026; this is legal analysi
 **Data protection.** The Law on Personal Data Protection (No. 91/2025/QH15) and Decree 356/2025/NĐ-CP both took effect on 1 January 2026; the Decree lists health status as sensitive data (Article 4(1)(d)). Processing health information requires the data subject's consent (Law, Article 26(1)(a)). Consent must be voluntary, informed, specific to each purpose and verifiable, and silence is not consent (Article 9). Processing without consent is allowed "trong trường hợp cấp bách" (in urgent cases) to protect life or health, with the burden of proof on the controller (Article 19(1)(a)). For persons who have lost or have limited civil-act capacity, or who have cognitive difficulties, a legal representative exercises the data subject's rights, except in Article 19(1) cases (Article 24). This route applies only where capacity has been formally determined under the Civil Code (No. 91/2015/QH13, Articles 22–24). The Law has no equivalent of GDPR Article 22. Decree 356 partly fills the gap. It applies data protection to AI inference results that can identify a person (Article 10(2)). It also requires controllers to notify data subjects of automated processing, explain how the algorithm works and how it affects them, and offer a choice not to take part (Article 10(3)).
 
 **Artificial intelligence.** The Law on Artificial Intelligence (No. 134/2025/QH15), in force since 1 March 2026, states that AI "không thay thế thẩm quyền và trách nhiệm của con người" (does not replace human authority and responsibility) and requires human control and intervention over AI decisions (Article 4(2)). It applies stricter risk management in health care as an essential sector (Article 6(2)(a)), and it prohibits exploiting the vulnerabilities of groups that expressly include older people (Article 7(2)(c)). Providers of high-risk systems must keep operation logs and design for human supervision and intervention (Article 14(1)(c)–(d)). Where a high-risk system managed and used correctly still causes damage, the deployer compensates the injured person and may seek recourse against the provider if they so agreed (Article 29(2)). The Prime Minister's list of high-risk systems (Decision 33/2026/QĐ-TTg, in force since 15 August 2026) contains only surgical systems in the health sector. On the current list, an AAL agent is therefore not high-risk at any tier of the ladder unless the list is amended. At Tiers 0–1 the agent would in any case fall under the exclusions of Decree 142/2026/NĐ-CP for systems whose outputs a human reviews before they take effect, or which only advise and are not the sole basis of a decision (Article 8(2)(b) and (d)). The human-control principle, the health-sector rule and the prohibition on exploiting older people still apply. Liability outside the AI Law follows the Civil Code (Articles 584–585).
+
+Table 5 sets the provisions discussed in Sections 6.3 and 6.4 side by side.
+
+**Table 5.** Provisions relevant to the authority ladder, as of 20 December 2026. PDP Law: Vietnamese Law on Personal Data Protection (No. 91/2025/QH15); AI Law: Law on Artificial Intelligence (No. 134/2025/QH15).
+
+| Question | European Union | Vietnam |
+|---|---|---|
+| Legal basis for processing activity labels that reveal health | Explicit consent, vital interests, or health or social care (GDPR Art. 9(2)(a), (c), (h)) | Consent (PDP Law Art. 26(1)(a)); without consent only in urgent cases to protect life or health (Art. 19(1)(a)) |
+| Decisions made without a human | Right not to be subject to solely automated decisions; on health data only with explicit consent or substantial public interest (GDPR Art. 22(1), (4)) | No equivalent of GDPR Art. 22; notice, explanation of the algorithm and a choice not to take part (Decree 356/2025 Art. 10(3)) |
+| Explanation | "Meaningful information about the logic involved" (GDPR Arts. 13–15); interpretable output (AI Act Art. 13(1)); explanation right for Annex III systems (Art. 86) | Explanation of how the algorithm works and affects the person (Decree 356/2025 Art. 10(3)) |
+| Human oversight | Overseers can "disregard, override or reverse" output (AI Act Art. 14(4), high-risk only) | Human control over AI decisions for all systems (AI Law Art. 4(2)); supervision and intervention by design for high-risk (Art. 14(1)(c)–(d)) |
+| Records | Automatic logs (AI Act Art. 12); deployers keep them at least six months (Art. 26(6)) | Operation logs for high-risk systems (AI Law Art. 14(1)(c)–(d)) |
+| Is an AAL agent high-risk? | If a medical device needing third-party assessment (Annex I) or an emergency dispatch or triage system (Annex III 5(d)); Tier 3 arguably | Not on the current list (Decision 33/2026/QĐ-TTg); Tiers 0–1 also excluded (Decree 142/2026 Art. 8(2)(b), (d)) |
+| Liability | No-fault producer liability for defective software (Directive (EU) 2024/2853) | Deployer compensates for high-risk systems (AI Law Art. 29(2)); otherwise Civil Code Arts. 584–585 |
 
 ## 6.5 What a faithfulness measurement can and cannot do
 

@@ -34,7 +34,7 @@ Figure 1: protocol diagram.
 5.1 Data and windows (counts from `data/processed/`).
 5.2 Models, prompts, decoding (from `configs/models.yaml` and cached records).
 5.3 Sanity-check results.
-5.4 Main results: Table 1 (metrics by model × prompt condition with 95% CIs); Figure 2 (accuracy vs F_diff).
+5.4 Main results: Table 3 (metrics by model × prompt condition with 95% CIs); Figures 4–6 (change rates, accuracy vs F_diff, F_diff vs threshold).
 5.5 Failure analysis with examples (`results/tables/failure_examples.md`).
 5.6 Hypotheses H1–H4: supported / not supported, as preregistered.
 

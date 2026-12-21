@@ -1,8 +1,8 @@
 """Assemble the chapter manuscript from the section files in chapter/.
 
 Order: title and author, abstract and keywords, Sections 1-7, declarations, references.
-HTML comments (source notes for the author) are removed. Writes chapter/manuscript.md and,
-when pandoc is available, chapter/manuscript.docx (and chapter/manuscript.pdf when xelatex is).
+HTML comments (source notes for the author) are removed. Writes chapter/<NAME>.md and, when pandoc is
+available, chapter/<NAME>.docx (and chapter/<NAME>.pdf when xelatex is).
 
 Also checks that every in-text author-year citation has a reference-list entry and vice versa.
 """
@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CH = ROOT / "chapter"
+NAME = "Dang_LLM-faithfulness-AAL_chapter"  # output file stem: author, topic, document type
 
 TITLE = ("Counterfactual Faithfulness of LLM Explanations in Context-Aware Activity Recognition: "
          "When Can an Ambient Assisted Living Agent Be Trusted to Act?")
@@ -44,7 +45,7 @@ def split_top(text: str) -> dict[str, str]:
 def fix_images(text: str) -> str:
     """Drop the alt text so pandoc does not add a second caption; the bold caption follows the image."""
     def repl(m: re.Match) -> str:
-        width = "100%" if "fig1_" in m.group(1) else "85%"  # the protocol diagram needs the full width
+        width = "100%" if any(k in m.group(1) for k in ("fig1_", "fig2_", "fig3_")) else "85%"  # diagrams need the full width
         return f"![]({m.group(1)}){{width={width}}}"
     return re.sub(r"!\[[^\]]*\]\(([^)]+)\)", repl, text)
 
@@ -91,7 +92,7 @@ def check_citations(md: str) -> list[str]:
     # in-text: "Author (2020)", "Author et al., 2020", "(Author & Other, 2020a; ...)"
     cites = set(re.findall(r"([A-Z][A-Za-zÀ-ž'\-]+)(?: et al\.| (?:&|and) [A-Z][A-Za-zÀ-ž'\-]+)?,? \(?(\d{4}[ab]?)\)?",
                            body))
-    entries = re.findall(r"(?m)^([A-Z][A-Za-zÀ-ž'\-]+),.*?\((\d{4}[ab]?)[,)]", reflist)
+    entries = re.findall(r"(?m)^(?:van )?([A-Z][A-Za-zÀ-ž'\-]+),.*?\((\d{4}[ab]?)[,)]", reflist)
     keys = {(a, y) for a, y in entries}
     print(f"citation check: {len(cites)} author-year pairs in text, {len(keys)} reference entries")
     for a, y in sorted(cites):
@@ -106,7 +107,7 @@ def check_citations(md: str) -> list[str]:
 
 def main() -> int:
     md = build()
-    out = CH / "manuscript.md"
+    out = CH / f"{NAME}.md"
     out.write_text(md, encoding="utf-8")
     words = len(re.sub(r"(?s)\n# References.*", "", md).split())
     print(f"wrote {out.relative_to(ROOT)} ({words} words before the reference list)")
@@ -114,14 +115,14 @@ def main() -> int:
         print("CITATION CHECK:", p)
     if shutil.which("pandoc"):
         common = ["pandoc", str(out), "--resource-path", str(CH)]
-        subprocess.run(common + ["-o", str(CH / "manuscript.docx")], check=True)
-        print("wrote chapter/manuscript.docx")
+        subprocess.run(common + ["-o", str(CH / f"{NAME}.docx")], check=True)
+        print(f"wrote chapter/{NAME}.docx")
         if shutil.which("xelatex"):  # xelatex: the Vietnamese legal titles need Unicode fonts
-            subprocess.run(common + ["-o", str(CH / "manuscript.pdf"), "--pdf-engine=xelatex",
+            subprocess.run(common + ["-o", str(CH / f"{NAME}.pdf"), "--pdf-engine=xelatex",
                                      "-V", "mainfont=Latin Modern Roman", "-V", "mathfont=Latin Modern Math",
                                      "-V", "geometry:margin=2.5cm", "-V", "fontsize=11pt",
                                      "-V", "colorlinks=true"], check=True)
-            print("wrote chapter/manuscript.pdf")
+            print(f"wrote chapter/{NAME}.pdf")
     return 0
 
 
