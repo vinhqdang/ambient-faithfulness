@@ -51,7 +51,10 @@ def fix_images(text: str) -> str:
 
 
 def size_tables(text: str) -> str:
-    """Set pipe-table separator dashes in proportion to the widest cell, which pandoc reads as widths."""
+    """Set pipe-table separator dashes in proportion to the widest cell, which pandoc reads as widths.
+
+    A table whose source separator already has more than three dashes in some column keeps its widths.
+    """
     lines = text.split("\n")
     out = list(lines)
     i = 0
@@ -60,6 +63,9 @@ def size_tables(text: str) -> str:
             j = i + 2
             while j < len(lines) and lines[j].startswith("|"):
                 j += 1
+            if any(len(d.strip(" :")) > 3 for d in lines[i + 1].strip("|").split("|")):
+                i = j  # widths set by hand in the source
+                continue
             rows = [lines[i]] + lines[i + 2:j]
             cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
             n = len(cells[0])

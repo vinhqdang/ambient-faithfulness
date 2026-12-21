@@ -740,6 +740,20 @@ https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469050-1773796868_v1
 
 ---
 
+## Case law
+
+- **CJEU, Case C-203/22, *Dun & Bradstreet Austria*, judgment of 27 February 2025, ECLI:EU:C:2025:117.**
+  Verified on 2026-12-21 against the Court's own press release No 22/25 (curia.europa.eu,
+  cp250022en.pdf). It holds that under GDPR Art. 15(1)(h) the controller must describe "the procedure
+  and principles actually applied" so that the data subject can understand which personal data were
+  used and how; that "it could in particular be appropriate to inform the data subject of the extent
+  to which a variation in the personal data taken into account would have led to a different result";
+  that "the mere communication of an algorithm" is not sufficient; and that allegedly protected
+  third-party data or trade secrets must be given to the supervisory authority or court for
+  balancing. The ECLI comes from the FRA case-law database and EUR-Lex (OJ C/2025/2041). The full
+  judgment text and its paragraph numbers were not read; the chapter quotes only the press release
+  wording and does not cite paragraph numbers.
+
 ## Could not verify (from a primary source)
 
 1. ~~Decree 356/2025/NĐ-CP~~ and ~~the repeal of Decree 13/2023/NĐ-CP~~: now verified against the signed Government PDF (see 5b; verified against the signed Decree).

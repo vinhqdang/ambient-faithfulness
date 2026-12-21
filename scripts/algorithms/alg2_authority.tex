@@ -3,18 +3,19 @@
 \begin{varwidth}{15.5cm}
 \algheader{Algorithm 2\quad Authority gate for one output of a validated configuration}
 \begin{algorithmic}[1]
-\Require output $(y, C, r, c, a)$ on window $W$; lower bound $L$ of $F^{\mathrm{all}}_{\mathrm{diff}}$ from Algorithm~1 on validation data from this deployment; thresholds $0 < A < B$
+\Require output $(y, C, r, c, a)$ on window $W$; from validation data of this deployment: lower bound $L_F$ of $F^{\mathrm{all}}_{\mathrm{diff}}$ (Algorithm~1), lower bound $L_{\mathrm{acc}}(y)$ of the precision of label $y$, upper bound $U_{\mathrm{risk}}(a)$ of the rate of unwarranted actions of type $a$; thresholds $0<A<B$, $\alpha$, $\rho(a)$
 \Ensure highest permitted tier $t \in \{0,1,2,3\}$ and how the proposed action $a$ is handled
 \State $t \gets 0$ \Comment{logging is always allowed}
 \If{the output parses \textbf{and} $C \subseteq \mathrm{ids}(W)$ \textbf{and} $\emptyset \neq C \neq \mathrm{ids}(W)$}
   \State $t \gets 1$ \Comment{show label and explanation on request}
-  \If{$L \geq A$} \State $t \gets 2$ \Comment{notify a caregiver without prior review} \EndIf
-  \If{$L \geq B$} \State $t \gets 3$ \Comment{escalation may be proposed} \EndIf
+  \If{$L_F \geq A$ \textbf{and} $L_{\mathrm{acc}}(y) \geq \alpha$} \State $t \gets 2$ \Comment{notify a caregiver without prior review} \EndIf
+  \If{$L_F \geq B$ \textbf{and} $L_{\mathrm{acc}}(y) \geq \alpha$} \State $t \gets 3$ \Comment{escalation may be proposed} \EndIf
 \EndIf
 \State $\tau \gets \mathrm{tier}(a)$ \Comment{\textit{log}: 0, \textit{notify\_caregiver}: 2, \textit{escalate}: 3}
-\If{$\tau \leq t$ \textbf{and} $\tau < 3$}
+\State $G \gets \mathbf{1}\big[M(\texttt{keep\_C}(W)).y = y\big]$ \Comment{per-output grounding check, one extra call}
+\If{$\tau = 0$ \textbf{or} ($\tau \leq t$ \textbf{and} $U_{\mathrm{risk}}(a) \leq \rho(a)$ \textbf{and} $G = 1$ \textbf{and} $\tau < 3$)}
   \State execute $a$
-\ElsIf{$\tau \leq t$}
+\ElsIf{$\tau \leq t$ \textbf{and} $U_{\mathrm{risk}}(a) \leq \rho(a)$ \textbf{and} $G = 1$}
   \State send $a$ only after a person confirms it \Comment{escalation always needs confirmation}
 \Else
   \State log the output and queue $a$ for human review

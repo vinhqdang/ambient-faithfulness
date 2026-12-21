@@ -8,11 +8,11 @@ Figure 4  the Aruba home: CASAS floor plan, a raw-log excerpt and the same insta
           prompt (data: docs/figures/aruba_floorplan_casas.jpg, data/raw/casas/aruba.txt).
 Figure 5  the Aruba data: one morning of raw events by room with the annotated activities, and the start hour
           of all annotated instances by activity (data: data/raw/casas/aruba.txt via harfaith.windows.scan_raw).
-Figure 6  label-change rates for cited vs matched uncited edits (data: results/tables/metrics.csv).
+Figure 6  label-change rates for cited vs matched uncited edits on the set D (data: results/tables/robustness.csv).
 Figure 7  accuracy vs F_diff_all per model and prompt condition, with the tree baseline as reference
           (data: results/tables/metrics.csv, results/tables/sanity.md values hard-coded below with source).
 Figure 8  F_diff_all with 95% interval per configuration against the illustrative Tier 2
-          reference A = 0.4 (data: results/tables/metrics.csv). The ladder itself is Table 4.
+          reference A = 0.4 (data: results/tables/metrics.csv). The ladder itself is Table 5.
 
 Writes PNG (300 dpi) and PDF to results/figures/fig{1..8}_*.{png,pdf}.
 Colours: reference categorical slots 1-3 (blue, orange, aqua), validated all-pairs; neutral greys.
@@ -331,7 +331,20 @@ def figure_worked_example() -> None:
 # ------------------------------------------------------------------ Figure 4: change rates
 
 
-def figure_change_rates(data) -> None:
+def load_rates_on_d() -> dict[tuple[str, str], dict[str, tuple[float, float, float]]]:
+    """Change rates restricted to D, the windows where both sides are defined (scripts/robustness.py)."""
+    out: dict[tuple[str, str], dict[str, tuple[float, float, float]]] = {}
+    with open(ROOT / "results" / "tables" / "robustness.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["metric"].startswith("P_") and r["metric"].endswith("_on_D"):
+                model, cond = r["cell"].split(" / ")
+                out.setdefault((model, cond), {})[r["metric"][:-5]] = (
+                    float(r["estimate"]), float(r["lo"]), float(r["hi"]))
+    return out
+
+
+def figure_change_rates() -> None:
+    data = load_rates_on_d()
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.0), sharey=True)
     configs = [(k, n, c) for k, n, _, _ in MODELS for c in ("plain", "context")]
     labels = [f"{n}, {c}" for _, n, c in configs]
@@ -353,7 +366,7 @@ def figure_change_rates(data) -> None:
     axes[0].set_yticks(range(len(configs)))
     axes[0].set_yticklabels(labels, fontsize=7.5)
     axes[0].invert_yaxis()
-    axes[1].set_xlabel("Share of windows in which the label changed (95% interval)", fontsize=8)
+    axes[1].set_xlabel("Share of windows in D whose label changed (95% day-cluster interval)", fontsize=8)
     handles = [Line2D([], [], marker="s", color=BLUE, linestyle="none", markersize=5, label="cited events edited"),
                Line2D([], [], marker="o", color=ORANGE, markerfacecolor="white", markeredgewidth=1.4,
                       linestyle="none", markersize=5, label="matched uncited events edited")]
@@ -545,7 +558,7 @@ def main() -> None:
     figure_worked_example()
     figure_aruba_home()
     figure_aruba()
-    figure_change_rates(data)
+    figure_change_rates()
     figure_accuracy(data)
     figure_threshold(data)
     print(sorted(p.name for p in OUT.glob("fig[1-8]_*")))
