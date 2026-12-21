@@ -86,7 +86,7 @@ Planted-evidence test; known-dependence baseline (tree model); determinism / rep
 ### 5.8 If time is short
 One dataset, two or three models, one prompt-condition difference. Never weaken the sanity checks. Never state that results "show" something the data does not support.
 
-## 7. Chapter outline (target 7,000–9,000 words)
+## 7. Chapter outline (target about 9,000–10,000 words; the editors set no explicit limit)
 
 1. Introduction
 2. Causal and counterfactual explainability for context-aware activity recognition
@@ -132,4 +132,4 @@ Work plan to 2027-02-14 as agreed. Done means: chapter in the editors' template;
 2. Which CASAS dataset first (Aruba or Milan)?
 3. Which models and API budget are available?
 4. Does the editors' final allocation keep Chapter 11?
-5. Word-count and template instructions from the editors?
+5. Template instructions from the editors? (Word count: no explicit limit as far as the author knows; aim for about 9,000–10,000 words.)

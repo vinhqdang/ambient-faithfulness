@@ -2,7 +2,7 @@
 
 Quang-Vinh Dang, British University Vietnam, Hung Yen, Vietnam (vinh.dq4@buv.edu.vn, ORCID 0000-0002-3877-8024)
 
-Target: Elsevier, *Context-Aware Human Activity Recognition and Behavioural Intelligence* (Intelligent Data-Centric Systems), Chapter 11 (alternative 18). 7,000–9,000 words; template pending from the editors.
+Target: Elsevier, *Context-Aware Human Activity Recognition and Behavioural Intelligence* (Intelligent Data-Centric Systems), Chapter 11 (alternative 18). About 9,000–10,000 words (no explicit limit from the editors); template pending.
 
 Status: skeleton only. No result may be written into this file until it exists in `results/`.
 
