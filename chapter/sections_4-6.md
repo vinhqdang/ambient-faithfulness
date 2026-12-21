@@ -22,7 +22,11 @@ An *intervention* $I$ maps $(W, C_{\mathrm{valid}})$ to an edited window $I(W)$.
 
 ## 4.2 Interventions
 
-Table 1 lists the seven interventions. Three act on the cited events, one keeps only the cited events, and three act on a *matched* random subset of uncited events.
+Table 1 lists the seven interventions, and Figure 1 shows how they fit into the protocol. Three act on the cited events, one keeps only the cited events, and three act on a *matched* random subset of uncited events.
+
+![Protocol diagram](../results/figures/fig1_protocol.png)
+
+**Figure 1.** The counterfactual faithfulness protocol. Each window is classified once. The cited events, and separately a matched subset of the uncited events $U$, are then edited; each edited window is sent again with the same prompt, and the label-change rates are compared. The keep_C intervention and the time shifts are reported separately and do not enter $F_{\mathrm{diff}}$.
 
 **Table 1.** Interventions. Matched subsets have size $m = \min(\lvert C_{\mathrm{valid}}\rvert, \lvert U\rvert)$; $k$ is the number of random repeats of the matched deletion ($k = 3$).
 
@@ -121,7 +125,7 @@ The protocol behaved as intended on the known cases.
   - The faithful–unfaithful gap (1.00) and the faithful–misattributing gap (1.15) both exceed the preregistered threshold of 0.5.
 - Tree baseline:
   - No prediction changed under any matched random deletion or inversion on the 442 evaluation windows, so UI = 1 exactly, as the construction requires.
-  - Its $F_{\mathrm{diff}}$ was 0.51 at an accuracy of 0.81.
+  - Its accuracy was 0.81. Its $F_{\mathrm{diff}}$ was 0.51 over the 361 windows in which the contrast is defined. On the primary scale, which scores as 0 the 81 windows in which it cited no event or every event, $F_{\mathrm{diff}}^{\mathrm{all}}$ was 0.42.
 <!-- results/tables/sanity.md -->
 
 The tree's citations name every sensor it used, yet deleting or inverting them changes its prediction in only about half the windows. A likely reason is redundancy: when several events from the same sensor fall in a window, deleting the cited ones can leave the count the tree depends on on the same side of its threshold. We did not test this explanation directly.
@@ -152,8 +156,13 @@ Matched-short windows made up 11–26% of the windows with a defined baseline, a
 Two evaluation windows illustrate what the numbers miss. The first is labelled *Bed_to_Toilet* at 05:30. Gemini 3.5 Flash Lite with the context prompt cited four of nine events: two activations and two deactivations of the sensor at the bedroom door to the bathroom. After those were deleted, the window still contained another ON/OFF pair from the same sensor, and the label did not change. The rationale also referred to the routine start time in the prompt header, which interventions do not edit, so redundant events and the header are two possible reasons why the label survived. In the second, a *Wash_Dishes* window, the same model stated that sensor M017 "corresponds to the sink area", whereas the prompt described M017 only as a kitchen sensor. The claim is plausible and uses a valid identifier, yet it is not in the input. Fiori et al. (2025) raise this risk, that a model may invent correlations to justify a prediction, although they did not observe fully fabricated explanations in their own experiments. Our hallucination count detects identifiers absent from the window, not attributes invented for identifiers that are present.
 <!-- results/tables/failure_examples.md (aruba-001983, aruba-002055) -->
 
-Accuracy and faithfulness diverged. The context-enriched prompt lowered accuracy for Gemini 3.5 Flash Lite (0.80 to 0.67; McNemar $p = 2 \times 10^{-7}$) and Gemma 4 26B (0.78 to 0.65; $p = 7 \times 10^{-7}$) and left Gemma 4 31B unchanged ($p = 0.89$). For the two models whose accuracy fell, $F_{\mathrm{diff}}^{\mathrm{all}}$ fell by 0.08 [0.05, 0.12] and 0.07 [0.03, 0.11]. Under the plain prompt, no pairwise accuracy difference among the three models was significant ($p$ from 0.10 to 0.84), but faithfulness differed: Gemma 4 26B scored 0.06 [0.02, 0.11] higher than Gemini 3.5 Flash Lite and 0.05 [0.01, 0.09] higher than Gemma 4 31B. These comparisons are not corrected for multiplicity and should be read as tentative, but they suggest that the faithfulness contrast can separate models that accuracy does not.
+Accuracy and faithfulness diverged. The context-enriched prompt lowered accuracy for Gemini 3.5 Flash Lite (0.80 to 0.67; McNemar $p = 2 \times 10^{-7}$) and Gemma 4 26B (0.78 to 0.65; $p = 7 \times 10^{-7}$) and left Gemma 4 31B unchanged ($p = 0.89$). For the two models whose accuracy fell, $F_{\mathrm{diff}}^{\mathrm{all}}$ fell by 0.08 [0.05, 0.12] and 0.07 [0.03, 0.11]. Under the plain prompt, no pairwise accuracy difference among the three models was significant ($p$ from 0.10 to 0.84), but faithfulness differed: Gemma 4 26B scored 0.06 [0.02, 0.11] higher than Gemini 3.5 Flash Lite and 0.05 [0.01, 0.09] higher than Gemma 4 31B. These comparisons are not corrected for multiplicity and should be read as tentative, but they suggest that the faithfulness contrast can separate models that accuracy does not (Figure 2).
 <!-- results/tables/comparisons.md -->
+
+![Accuracy against faithfulness](../results/figures/fig2_accuracy_vs_faithfulness.png)
+
+**Figure 2.** Accuracy against $F_{\mathrm{diff}}^{\mathrm{all}}$ on the 442 evaluation windows, with 95% bootstrap intervals on both axes. Filled markers: plain prompt; hollow markers: context prompt. The two Gemma 4 31B points nearly coincide. The diamond is the decision tree with known dependence, a single deterministic run shown without intervals.
+<!-- results/tables/metrics.csv; results/tables/sanity.md -->
 
 Under the plain prompt, moving the cited events by six hours had no more effect than moving random events ($\Delta_{\mathrm{shift}}$ between −0.01 and 0.02). Under the context prompt, $\Delta_{\mathrm{shift}}$ was 0.07–0.13. One reading is that the routine summary made the models rely more on the clock times of cited events. Another is that shifted events now conflicted with the unshifted header. The design does not separate the two.
 <!-- results/tables/metrics.md (delta_shift) -->
@@ -188,10 +197,15 @@ We propose that what an agent may do should depend on how faithful its explanati
 | 3 | Escalate to emergency services | Lower bound at least $B > A$, and human confirmation before the escalation is sent |
 | All | Any irreversible action | Human confirmation, whatever the score |
 
-The pilot offers two reference points for the thresholds. The planted faithful agent reached $F_{\mathrm{diff}} = 1.00$. The decision tree, whose citations name every feature it used, reached 0.51 on the same windows, plausibly because redundant events limit how often deleting cited evidence can change any classifier's output. Purely as an illustration we set $A = 0.5$, the level a transparent classifier reached on these data. This is a reference value, not a standard. $B$ should be higher by an amount that depends on the relative costs of false and missed emergency calls, which the pilot does not measure.
+The pilot offers two reference points for the thresholds. The planted faithful agent reached $F_{\mathrm{diff}} = 1.00$. The decision tree, whose citations name every feature it used, reached $F_{\mathrm{diff}}^{\mathrm{all}} = 0.42$ on the same windows (0.51 where the contrast is defined), plausibly because redundant events limit how often deleting cited evidence can change any classifier's output. Purely as an illustration we set $A = 0.4$, roughly the level a transparent classifier reached on these data. This is a reference value, not a standard. $B$ should be higher by an amount that depends on the relative costs of false and missed emergency calls, which the pilot does not measure.
 
-The highest lower bound in the pilot was 0.18 (Gemma 4 26B, plain prompt), so no tested configuration reaches Tier 2. Every configuration meets the Tier 1 conditions on almost all outputs, so a cautious design could show explanations to caregivers on request, while alerts would still require a person to review the output first. The score belongs to a configuration, not to a model: Gemini 3.5 Flash Lite and Gemma 4 26B each lost 0.07–0.08 when the prompt changed, so a change of prompt, sensor layout or model version calls for a new measurement. Requiring a lower confidence bound on deployment data puts the burden of uncertainty on the party that wants more authority.
+The highest lower bound in the pilot was 0.18 (Gemma 4 26B, plain prompt), so no tested configuration reaches Tier 2 (Figure 3). Every configuration meets the Tier 1 conditions on almost all outputs, so a cautious design could show explanations to caregivers on request, while alerts would still require a person to review the output first. The score belongs to a configuration, not to a model: Gemini 3.5 Flash Lite and Gemma 4 26B each lost 0.07–0.08 when the prompt changed, so a change of prompt, sensor layout or model version calls for a new measurement. Requiring a lower confidence bound on deployment data puts the burden of uncertainty on the party that wants more authority.
 <!-- results/tables/metrics.md; results/tables/sanity.md -->
+
+![F_diff against the Tier 2 reference](../results/figures/fig3_fdiff_vs_threshold.png)
+
+**Figure 3.** $F_{\mathrm{diff}}^{\mathrm{all}}$ per configuration with 95% bootstrap intervals, ordered by lower bound, against the illustrative Tier 2 reference $A = 0.4$ (dashed) and the decision tree, 0.42 (dotted). Pilot intervals come from the evaluation windows, not from deployment data as Tier 2 requires.
+<!-- results/tables/metrics.csv -->
 
 ## 6.3 The European Union
 

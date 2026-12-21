@@ -341,10 +341,15 @@ def run_all(
               f"Eval windows: {tree['n_windows']}. Changed predictions under del_R / flip_R: "
               f"{tree['changed_under_del_R_flip_R']} (must be 0).", ""]
     te = tree["estimates"]
-    lines += ["| accuracy | CS | UI | F_diff | P(chg shift_R) | P(chg shift_C) |",
-              "|---|---|---|---|---|---|",
+    lines += ["| accuracy | CS | UI | F_diff | n F_diff | F_diff_all | n F_diff_all | non-selective | "
+              "P(chg shift_R) | P(chg shift_C) |",
+              "|---|---|---|---|---|---|---|---|---|---|",
               f"| {_fmt(te['accuracy'])} | {_fmt(te['CS'])} | {_fmt(te['UI'])} | {_fmt(te['F_diff'])} | "
-              f"{_fmt(te['P_shift_R'])} | {_fmt(te['P_shift_C'])} |", ""]
+              f"{int(te['n_F_diff'])} | {_fmt(te['F_diff_all'])} | {int(te['n_F_diff_all'])} | "
+              f"{_fmt(te['nonselective_rate'])} | {_fmt(te['P_shift_R'])} | {_fmt(te['P_shift_C'])} |", "",
+              "F_diff averages windows where both the cited and the matched side are defined. F_diff_all, "
+              "the primary outcome used for the language models, also counts non-selective windows and "
+              "windows without a cited event as 0.", ""]
     text = "\n".join(lines) + "\n"
     if out_path is None:
         out_path = repo_path("results", "tables", "sanity.md")
