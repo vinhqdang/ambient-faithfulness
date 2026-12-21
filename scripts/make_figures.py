@@ -4,15 +4,17 @@ Figure 1  overview of the problem and the chapter's approach (schematic, no data
 Figure 2  protocol diagram (schematic, no data).
 Figure 3  worked example on two evaluation windows (data: data/processed/aruba_windows.jsonl,
           results/runs/*__eval.jsonl).
-Figure 4  the Aruba data: one morning of raw events by room with the annotated activities, and the start hour
+Figure 4  the Aruba home: CASAS floor plan, a raw-log excerpt and the same instance as serialised for the
+          prompt (data: docs/figures/aruba_floorplan_casas.jpg, data/raw/casas/aruba.txt).
+Figure 5  the Aruba data: one morning of raw events by room with the annotated activities, and the start hour
           of all annotated instances by activity (data: data/raw/casas/aruba.txt via harfaith.windows.scan_raw).
-Figure 5  label-change rates for cited vs matched uncited edits (data: results/tables/metrics.csv).
-Figure 6  accuracy vs F_diff_all per model and prompt condition, with the tree baseline as reference
+Figure 6  label-change rates for cited vs matched uncited edits (data: results/tables/metrics.csv).
+Figure 7  accuracy vs F_diff_all per model and prompt condition, with the tree baseline as reference
           (data: results/tables/metrics.csv, results/tables/sanity.md values hard-coded below with source).
-Figure 7  F_diff_all with 95% interval per configuration against the illustrative Tier 2
+Figure 8  F_diff_all with 95% interval per configuration against the illustrative Tier 2
           reference A = 0.4 (data: results/tables/metrics.csv). The ladder itself is Table 4.
 
-Writes PNG (300 dpi) and PDF to results/figures/fig{1..7}_*.{png,pdf}.
+Writes PNG (300 dpi) and PDF to results/figures/fig{1..8}_*.{png,pdf}.
 Colours: reference categorical slots 1-3 (blue, orange, aqua), validated all-pairs; neutral greys.
 Identity is always also carried by marker shape or text, so the figures read in greyscale.
 """
@@ -174,7 +176,7 @@ def figure_accuracy(data) -> None:
                 Line2D([], [], marker="o", linestyle="none", markerfacecolor="white", markeredgecolor=INK2,
                        markeredgewidth=1.4, markersize=6, label="context prompt (hollow)")]
     ax.legend(handles=handles, loc="upper left", fontsize=7.5, frameon=False)
-    save(fig, "fig6_accuracy_vs_faithfulness")
+    save(fig, "fig7_accuracy_vs_faithfulness")
 
 
 # ------------------------------------------------------------------ Figure 3
@@ -206,7 +208,7 @@ def figure_threshold(data) -> None:
     ax_r.set_ylim(-0.6, len(rows) - 0.4)
     ax_r.set_xlabel("$F_{\\mathrm{diff}}^{\\mathrm{all}}$ on evaluation windows, with 95% bootstrap interval")
     fig.tight_layout()
-    save(fig, "fig7_fdiff_vs_threshold")
+    save(fig, "fig8_fdiff_vs_threshold")
 
 
 # ------------------------------------------------------------------ Figure 1: overview
@@ -357,10 +359,74 @@ def figure_change_rates(data) -> None:
                       linestyle="none", markersize=5, label="matched uncited events edited")]
     fig.legend(handles=handles, loc="upper center", ncol=2, fontsize=7.5, frameon=False, bbox_to_anchor=(0.6, 1.04))
     fig.tight_layout()
-    save(fig, "fig5_change_rates")
+    save(fig, "fig6_change_rates")
 
 
-# ------------------------------------------------------------------ Figure 4 (Aruba data)
+# ------------------------------------------------------------------ Figure 4 (the Aruba home)
+
+RAW_EXCERPT = (838826, 838842)  # 1-based line range in data/raw/casas/aruba.txt (18 Feb 2011, 07:21-07:22)
+
+
+def figure_aruba_home() -> None:
+    import sys
+    from datetime import datetime
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from harfaith.windows import (build_instance_windows, load_aruba_config, load_sensor_map, render_events,
+                                  repo_path, scan_raw)
+
+    cfg = load_aruba_config()
+    raw = repo_path(cfg["raw_path"])
+    with open(raw, encoding="utf-8", errors="replace") as fh:
+        lines = [ln.rstrip("\n") for k, ln in enumerate(fh, 1) if RAW_EXCERPT[0] <= k <= RAW_EXCERPT[1]]
+    sensor_map = load_sensor_map(cfg["sensor_map"])
+    scan = scan_raw(raw, sensor_map, cfg["activities"])
+    windows, _ = build_instance_windows(scan, sensor_map, max_events=int(cfg["windows"]["max_events"]),
+                                        min_events=int(cfg["windows"]["min_events"]))
+    start = datetime.fromisoformat("2011-02-18T07:22:18.908213")
+    win = next(w for w in windows if w.start == start)
+    prompt_lines = render_events(win.events[:8], anchor=win.start).splitlines()
+
+    fig = plt.figure(figsize=(7.2, 5.6))
+    gs = fig.add_gridspec(2, 2, width_ratios=[0.86, 1.14], height_ratios=[1.0, 0.62], wspace=0.05, hspace=0.25)
+
+    ax_fp = fig.add_subplot(gs[0, 0])
+    ax_fp.imshow(plt.imread(ROOT / "docs" / "figures" / "aruba_floorplan_casas.jpg"))
+    ax_fp.set_xticks([])
+    ax_fp.set_yticks([])
+    for sp in ax_fp.spines.values():
+        sp.set_visible(True)
+        sp.set_color(GRID)
+    ax_fp.set_title("(a) Floor plan with sensors (CASAS)", fontsize=9, loc="left", color=INK)
+
+    def console(ax, title, rows, highlight=None, size=6.3):
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0,rounding_size=0.02",
+                                    transform=ax.transAxes, facecolor="#f7f7f7", edgecolor=GRID, linewidth=0.8))
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        step = 0.92 / max(len(rows), 1)
+        for k, row in enumerate(rows):
+            y = 0.95 - step * (k + 0.5)
+            if highlight is not None and highlight(row):
+                ax.add_patch(plt.Rectangle((0.01, y - step / 2), 0.98, step, color="#dbe9fa", linewidth=0))
+            ax.text(0.03, y, row, family="DejaVu Sans Mono", fontsize=size, va="center", ha="left", color=INK)
+        ax.set_title(title, fontsize=9, loc="left", color=INK)
+
+    ax_raw = fig.add_subplot(gs[0, 1])
+    console(ax_raw, "(b) The raw log, aruba.txt (17 consecutive lines)",
+            [ln.replace("\t", "  ") for ln in lines], highlight=lambda r: "begin" in r, size=5.7)
+
+    ax_pr = fig.add_subplot(gs[1, :])
+    console(ax_pr, "(c) The same instance as the model sees it: first 8 events of the window, one line each",
+            prompt_lines)
+    save(fig, "fig4_aruba_home")
+
+
+# ------------------------------------------------------------------ Figure 5 (Aruba data)
 
 ROOM_GROUPS = [  # (display row, location prefixes from configs/aruba_sensors.yaml), top to bottom
     ("Bedroom, bathroom", ("bedroom", "bathroom")),
@@ -469,7 +535,7 @@ def figure_aruba() -> None:
     cb.outline.set_visible(False)
     ax_h.set_title(f"(b) When each activity starts: all {len(scan.instances):,} annotated instances",
                    fontsize=9, loc="left", color=INK)
-    save(fig, "fig4_aruba_data")
+    save(fig, "fig5_aruba_data")
 
 
 def main() -> None:
@@ -477,11 +543,12 @@ def main() -> None:
     figure_overview()
     figure_protocol()
     figure_worked_example()
+    figure_aruba_home()
     figure_aruba()
     figure_change_rates(data)
     figure_accuracy(data)
     figure_threshold(data)
-    print(sorted(p.name for p in OUT.glob("fig[1-7]_*")))
+    print(sorted(p.name for p in OUT.glob("fig[1-8]_*")))
 
 
 if __name__ == "__main__":
