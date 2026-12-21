@@ -1,0 +1,26 @@
+\input{common}
+\begin{document}
+\begin{varwidth}{15.5cm}
+\algheader{Algorithm 2\quad Authority gate for one output of a validated configuration}
+\begin{algorithmic}[1]
+\Require output $(y, C, r, c, a)$ on window $W$; lower bound $L$ of $F^{\mathrm{all}}_{\mathrm{diff}}$ from Algorithm~1 on validation data from this deployment; thresholds $0 < A < B$
+\Ensure highest permitted tier $t \in \{0,1,2,3\}$ and how the proposed action $a$ is handled
+\State $t \gets 0$ \Comment{logging is always allowed}
+\If{the output parses \textbf{and} $C \subseteq \mathrm{ids}(W)$ \textbf{and} $\emptyset \neq C \neq \mathrm{ids}(W)$}
+  \State $t \gets 1$ \Comment{show label and explanation on request}
+  \If{$L \geq A$} \State $t \gets 2$ \Comment{notify a caregiver without prior review} \EndIf
+  \If{$L \geq B$} \State $t \gets 3$ \Comment{escalation may be proposed} \EndIf
+\EndIf
+\State $\tau \gets \mathrm{tier}(a)$ \Comment{\textit{log}: 0, \textit{notify\_caregiver}: 2, \textit{escalate}: 3}
+\If{$\tau \leq t$ \textbf{and} $\tau < 3$}
+  \State execute $a$
+\ElsIf{$\tau \leq t$}
+  \State send $a$ only after a person confirms it \Comment{escalation always needs confirmation}
+\Else
+  \State log the output and queue $a$ for human review
+\EndIf
+\State \Return $t$
+\end{algorithmic}
+\algfooter
+\end{varwidth}
+\end{document}

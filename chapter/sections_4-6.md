@@ -40,6 +40,16 @@ Table 2 lists the seven interventions, and Figure 2 shows how they fit into the 
 | `shift_C` | cited | move cited events by +6 h and re-sort | label changes when time matters |
 | `shift_R` | matched uncited | move $m$ events drawn from $U$ by +6 h | label stays |
 
+Formally, write $\bar e$ for event $e$ with its value inverted (ON and OFF, OPEN and CLOSE exchanged) and $e \oplus \delta$ for $e$ with its timestamp moved by $\delta$. For a target set $S \subseteq W$, the three edit operators are
+
+$$\mathrm{del}_S(W) = W \setminus S, \qquad \mathrm{flip}_S(W) = (W \setminus S) \cup \{\bar e : e \in S\}, \qquad \mathrm{shift}_S(W) = (W \setminus S) \cup \{e \oplus \delta : e \in S\},$$
+
+each followed by re-sorting and renumbering. The cited interventions apply them with $S = C_{\mathrm{valid}}$, and $\texttt{keep\_C} = \mathrm{del}_U$. The matched interventions apply them with $S = R$, a subset drawn uniformly from the $m$-subsets of the uncited events,
+
+$$R \sim \mathrm{Unif}\,\{R' \subseteq U : \lvert R' \rvert = m\}, \qquad m = \min(\lvert C_{\mathrm{valid}} \rvert, \lvert U \rvert),$$
+
+with a fresh draw for each repeat of $\texttt{del\_R}$ and for $\texttt{flip\_R}$ and $\texttt{shift\_R}$. We use $\delta = 6$ h.
+
 The matched baselines are the core of the design. On short windows, deleting almost any group of events can change a label, so a cited-deletion change rate of 40% means little on its own. It becomes informative next to the rate at which deleting the same number of uncited events changes the label. Random subsets are drawn with a generator seeded by the window, the intervention and the repeat, so every edit can be reproduced. Because $U$ depends on what a model cites, subsets are drawn per model output.
 
 Three edge cases need rules. If $C_{\mathrm{valid}}$ is empty, no cited intervention is defined. If $C_{\mathrm{valid}} = W$, the model has cited every event, $U$ is empty and no matched baseline is defined. If $\lvert U \rvert < \lvert C_{\mathrm{valid}} \rvert$, the matched interventions edit all of $U$, a smaller set than the cited one; we flag such windows as *matched-short*. The second case mattered in practice (Section 5.2): a model that cites everything cannot be tested, and an evaluation that drops such windows rewards it for avoiding the test.
@@ -62,7 +72,33 @@ A simple average $F_{\mathrm{mean}} = (\mathrm{CS} + \mathrm{UI})/2$ is easy to 
 
 $$F_{\mathrm{diff},i} = \mathrm{CS}_i - (1 - \mathrm{UI}_i),$$
 
-the cited change rate minus the matched-random change rate. It is zero when cited and uncited events matter equally and positive when the cited events matter more. The primary outcome, $F_{\mathrm{diff}}^{\mathrm{all}}$, averages $F_{\mathrm{diff},i}$ over every window with a parsed output; a window whose citation carries no information about what drove the label, because nothing valid or everything was cited, scores 0. Because CS and UI are averaged over different window sets, $F_{\mathrm{diff}}^{\mathrm{all}}$ is not equal to $\mathrm{CS} - (1-\mathrm{UI})$ computed from the column means. The same contrast restricted to windows with a defined baseline is a secondary outcome. We also report $\Delta_{\mathrm{del}}$, $\Delta_{\mathrm{flip}}$ and $\Delta_{\mathrm{shift}}$, each a cited change rate minus its matched counterpart.
+the cited change rate minus the matched-random change rate. It is zero when cited and uncited events matter equally and positive when the cited events matter more.
+
+Let $\mathcal{P}$ be the windows with a parsed output and $\mathcal{D} = \{ i \in \mathcal{P} : \emptyset \neq C_{\mathrm{valid},i} \neq W_i \}$ the windows in which the contrast is defined. The primary outcome scores every window outside $\mathcal{D}$ as 0, because a citation of nothing valid or of everything carries no information about what drove the label:
+
+$$F_{\mathrm{diff}}^{\mathrm{all}} = \frac{1}{\lvert \mathcal{P} \rvert} \sum_{i \in \mathcal{P}} \mathbf{1}[i \in \mathcal{D}]\, F_{\mathrm{diff},i}, \qquad F_{\mathrm{diff}}^{\mathcal{D}} = \frac{1}{\lvert \mathcal{D} \rvert} \sum_{i \in \mathcal{D}} F_{\mathrm{diff},i}.$$
+
+The restricted mean $F_{\mathrm{diff}}^{\mathcal{D}}$ is a secondary outcome. Because CS and UI are averaged over different window sets, $F_{\mathrm{diff}}^{\mathrm{all}}$ is not equal to $\mathrm{CS} - (1-\mathrm{UI})$ computed from the column means. We also report the per-intervention contrasts
+
+$$\begin{aligned}
+\Delta_{\mathrm{del},i} &= \mathrm{chg}_i(\texttt{del\_C}) - \overline{\mathrm{chg}}_i(\texttt{del\_R}),\\
+\Delta_{\mathrm{flip},i} &= \mathrm{chg}_i(\texttt{flip\_C}) - \mathrm{chg}_i(\texttt{flip\_R}),\\
+\Delta_{\mathrm{shift},i} &= \mathrm{chg}_i(\texttt{shift\_C}) - \mathrm{chg}_i(\texttt{shift\_R}),
+\end{aligned}$$
+
+averaged over $\mathcal{D}$, so that $F_{\mathrm{diff},i} = \tfrac{1}{2}(\Delta_{\mathrm{del},i} + \Delta_{\mathrm{flip},i})$.
+
+Two properties explain why we use the contrast rather than $F_{\mathrm{mean}}$.
+
+**Proposition 1 (range).** For every $i \in \mathcal{D}$, $-1 \le F_{\mathrm{diff},i} \le 1$. The upper bound is reached exactly when both cited edits change the label and no matched edit does, and the lower bound exactly in the reverse case.
+
+*Proof.* $\mathrm{CS}_i$ and $1 - \mathrm{UI}_i$ are averages of indicators, so both lie in $[0, 1]$ and their difference lies in $[-1, 1]$. The difference equals 1 only if $\mathrm{CS}_i = 1$ and $1 - \mathrm{UI}_i = 0$, which holds only if every indicator in the first average is 1 and every indicator in the second is 0. The lower bound is symmetric. $\square$
+
+**Proposition 2 (insensitive models score zero).** If a model returns the same label for every edited window, $M(I(W_i)).y = y_i$ for all interventions $I$ and windows $i$, then $F_{\mathrm{diff}}^{\mathrm{all}} = 0$, while $F_{\mathrm{mean}} = \tfrac{1}{2}$ on every window in $\mathcal{D}$.
+
+*Proof.* Every indicator is 0, so $\mathrm{CS}_i = 0$ and $\mathrm{UI}_i = 1$ for $i \in \mathcal{D}$. Hence $F_{\mathrm{diff},i} = 0$ and $F_{\mathrm{mean},i} = (0 + 1)/2$. Windows outside $\mathcal{D}$ contribute 0 to $F_{\mathrm{diff}}^{\mathrm{all}}$ by definition. $\square$
+
+The same definition means that citing every event, or none, earns no credit whatever the model does. A positive score requires a selective citation whose edits change the label more often than matched edits of uncited events.
 
 Figure 3 applies these definitions to two windows from the pilot described in Section 5. In the first, deleting or inverting the four cited events changes the label and no matched edit does, so the window scores $F_{\mathrm{diff}} = 1$. In the second, no edit changes the label, and the window scores 0 although its citation looks just as reasonable.
 
@@ -78,7 +114,13 @@ Four further measures describe the citations themselves:
 - *Citation validity*: the share of cited identifiers that exist in the window.
 - *Hallucinated evidence*: the share of rationales that mention an event or sensor identifier absent from the window.
 
-Recognition is scored by accuracy and macro-F1 against the dataset annotation. Uncertainty is expressed as 95% percentile bootstrap intervals over windows (2,000 resamples). Cells are compared with an exact McNemar test on per-window correctness and a paired bootstrap on per-window $F_{\mathrm{diff}}$.
+Recognition is scored by accuracy and macro-F1 against the dataset annotation. Uncertainty is expressed as 95% percentile bootstrap intervals over windows. For each of $B = 2{,}000$ resamples $\mathcal{P}^{*(b)}$, drawn from $\mathcal{P}$ with replacement, we recompute the statistic, for example $F^{*(b)}$, and report $[\,q_{0.025}(F^{*}),\ q_{0.975}(F^{*})\,]$. Two cells $a$ and $b$ evaluated on the same windows are compared on correctness with an exact McNemar test. With $n_{10}$ windows that $a$ labels correctly and $b$ does not, and $n_{01}$ the reverse, $n = n_{10} + n_{01}$,
+
+$$p = \min\Big\{1,\ 2 \sum_{j=0}^{\min(n_{10},\, n_{01})} \binom{n}{j} 2^{-n}\Big\}.$$
+
+They are compared on faithfulness with a paired bootstrap that resamples windows jointly and reports the percentile interval of $F_{\mathrm{diff},a}^{\mathrm{all}} - F_{\mathrm{diff},b}^{\mathrm{all}}$. Algorithm 1 summarises the protocol for one model-prompt configuration.
+
+![Algorithm 1](../results/figures/alg1_faithfulness.png)
 
 ## 4.4 Checking the protocol before trusting it
 
@@ -210,6 +252,16 @@ We propose that what an agent may do should depend on how faithful its explanati
 | All | Any irreversible action | Human confirmation, whatever the score |
 
 The pilot offers two reference points for the thresholds. The planted faithful agent reached $F_{\mathrm{diff}} = 1.00$. The decision tree, whose citations name every feature it used, reached $F_{\mathrm{diff}}^{\mathrm{all}} = 0.42$ on the same windows (0.51 where the contrast is defined), plausibly because redundant events limit how often deleting cited evidence can change any classifier's output. Purely as an illustration we set $A = 0.4$, roughly the level a transparent classifier reached on these data. This is a reference value, not a standard. $B$ should be higher by an amount that depends on the relative costs of false and missed emergency calls, which the pilot does not measure.
+
+Algorithm 2 states the ladder as a rule applied to each output. The rule grants Tier 2 only when the lower bound $L$ of the bootstrap interval reaches $A$, which bounds the chance of granting it wrongly.
+
+![Algorithm 2](../results/figures/alg2_authority.png)
+
+**Proposition 3 (error control of the gate).** Let $F^{\star}$ be the expected value of $F_{\mathrm{diff}}^{\mathrm{all}}$ for a configuration on windows drawn from its deployment, and suppose the lower bound $L$ has its nominal one-sided coverage, $\Pr(L \le F^{\star}) \ge 0.975$. If $F^{\star} < A$, Tier 2 is granted with probability at most 0.025.
+
+*Proof.* Tier 2 requires $L \ge A$. Because $A > F^{\star}$, the event $\{L \ge A\}$ is contained in $\{L > F^{\star}\}$, whose probability is at most $1 - 0.975$. $\square$
+
+The guarantee is only as good as its assumptions. Percentile bootstrap coverage is asymptotic, and it assumes that validation windows are representative of the deployment; drift in the resident's routine or the sensor layout breaks the second assumption, which is why the score has to be re-measured after such changes.
 
 The highest lower bound in the pilot was 0.18 (Gemma 4 26B, plain prompt), so no tested configuration reaches Tier 2 (Figure 6). Every configuration meets the Tier 1 conditions on almost all outputs, so a cautious design could show explanations to caregivers on request, while alerts would still require a person to review the output first. The score belongs to a configuration, not to a model: Gemini 3.5 Flash Lite and Gemma 4 26B each lost 0.07–0.08 when the prompt changed, so a change of prompt, sensor layout or model version calls for a new measurement. Requiring a lower confidence bound on deployment data puts the burden of uncertainty on the party that wants more authority.
 <!-- results/tables/metrics.md; results/tables/sanity.md -->

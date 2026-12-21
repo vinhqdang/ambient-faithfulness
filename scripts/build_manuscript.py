@@ -45,7 +45,7 @@ def split_top(text: str) -> dict[str, str]:
 def fix_images(text: str) -> str:
     """Drop the alt text so pandoc does not add a second caption; the bold caption follows the image."""
     def repl(m: re.Match) -> str:
-        width = "100%" if any(k in m.group(1) for k in ("fig1_", "fig2_", "fig3_")) else "85%"  # diagrams need the full width
+        width = "100%" if any(k in m.group(1) for k in ("fig1_", "fig2_", "fig3_", "alg")) else "85%"  # diagrams need the full width
         return f"![]({m.group(1)}){{width={width}}}"
     return re.sub(r"!\[[^\]]*\]\(([^)]+)\)", repl, text)
 
@@ -118,10 +118,15 @@ def main() -> int:
         subprocess.run(common + ["-o", str(CH / f"{NAME}.docx")], check=True)
         print(f"wrote chapter/{NAME}.docx")
         if shutil.which("xelatex"):  # xelatex: the Vietnamese legal titles need Unicode fonts
+            # the PDF uses the vector algorithm boxes; the DOCX keeps the PNG versions
+            tex_md = CH / f".{NAME}.pdf.md"
+            tex_md.write_text(re.sub(r"(figures/alg[^)]*)\.png", r"\1.pdf", md), encoding="utf-8")
+            common = ["pandoc", str(tex_md), "--resource-path", str(CH)]
             subprocess.run(common + ["-o", str(CH / f"{NAME}.pdf"), "--pdf-engine=xelatex",
                                      "-V", "mainfont=Latin Modern Roman", "-V", "mathfont=Latin Modern Math",
                                      "-V", "geometry:margin=2.5cm", "-V", "fontsize=11pt",
                                      "-V", "colorlinks=true"], check=True)
+            tex_md.unlink()
             print(f"wrote chapter/{NAME}.pdf")
     return 0
 

@@ -1,0 +1,35 @@
+\input{common}
+\begin{document}
+\begin{varwidth}{15.5cm}
+\algheader{Algorithm 1\quad Counterfactual faithfulness of one model--prompt configuration}
+\begin{algorithmic}[1]
+\Require windows $\mathcal{W}=\{W_1,\dots,W_N\}$; model $M$ with prompt template; repeats $k$; shift $\delta$; seed $s$; resamples $B$
+\Ensure $F^{\mathrm{all}}_{\mathrm{diff}}$ with a 95\% bootstrap interval; per-window scores $F_i$
+\For{$i = 1,\dots,N$}
+  \State $(y_i, C_i, r_i, c_i, a_i) \gets M(W_i)$ \Comment{original call}
+  \If{the output does not parse} \State mark $i$ unparsed; \textbf{continue} \EndIf
+  \State $\Cv \gets C_i \cap \mathrm{ids}(W_i)$;\quad $U \gets W_i \setminus \Cv$;\quad $m \gets \min(|\Cv|, |U|)$
+  \If{$\Cv=\emptyset$ \textbf{or} $U=\emptyset$}
+    \State $F_i \gets 0$ \Comment{empty or non-selective citation: no information}
+    \State \textbf{continue}
+  \EndIf
+  \For{$I \in \{\texttt{del\_C}, \texttt{flip\_C}, \texttt{shift\_C}, \texttt{keep\_C}\}$}
+    \State $\chg_i(I) \gets \mathbf{1}\big[M(I_{\Cv}(W_i)).y \neq y_i\big]$ \Comment{edit cited events}
+  \EndFor
+  \For{$I \in \{\texttt{del\_R}^{(1)},\dots,\texttt{del\_R}^{(k)}, \texttt{flip\_R}, \texttt{shift\_R}\}$}
+    \State $R \gets$ uniform $m$-subset of $U$, drawn with RNG seeded by $\mathrm{hash}(s, i, I)$
+    \State $\chg_i(I) \gets \mathbf{1}\big[M(I_R(W_i)).y \neq y_i\big]$ \Comment{edit matched uncited events}
+  \EndFor
+  \State $\mathrm{CS}_i \gets \tfrac12[\chg_i(\texttt{del\_C}) + \chg_i(\texttt{flip\_C})]$
+  \State $\mathrm{UI}_i \gets 1 - \tfrac12\big[\tfrac1k\textstyle\sum_{j=1}^{k}\chg_i(\texttt{del\_R}^{(j)}) + \chg_i(\texttt{flip\_R})\big]$
+  \State $F_i \gets \mathrm{CS}_i - (1-\mathrm{UI}_i)$
+\EndFor
+\State $\mathcal{P} \gets$ parsed windows;\quad $F^{\mathrm{all}}_{\mathrm{diff}} \gets \frac{1}{|\mathcal{P}|}\sum_{i\in\mathcal{P}} F_i$
+\For{$b = 1,\dots,B$} \Comment{resample windows, not calls}
+  \State draw $\mathcal{P}^{*}$ from $\mathcal{P}$ with replacement, $|\mathcal{P}^{*}|=|\mathcal{P}|$;\quad $F^{*}_b \gets \frac{1}{|\mathcal{P}^*|}\sum_{i\in\mathcal{P}^{*}} F_i$
+\EndFor
+\State \Return $F^{\mathrm{all}}_{\mathrm{diff}}$, $\big[q_{0.025}(F^{*}),\, q_{0.975}(F^{*})\big]$, $(F_i)_{i\in\mathcal{P}}$
+\end{algorithmic}
+\algfooter
+\end{varwidth}
+\end{document}
