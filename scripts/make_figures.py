@@ -4,13 +4,15 @@ Figure 1  overview of the problem and the chapter's approach (schematic, no data
 Figure 2  protocol diagram (schematic, no data).
 Figure 3  worked example on two evaluation windows (data: data/processed/aruba_windows.jsonl,
           results/runs/*__eval.jsonl).
-Figure 4  label-change rates for cited vs matched uncited edits (data: results/tables/metrics.csv).
-Figure 5  accuracy vs F_diff_all per model and prompt condition, with the tree baseline as reference
+Figure 4  the Aruba data: one morning of raw events by room with the annotated activities, and the start hour
+          of all annotated instances by activity (data: data/raw/casas/aruba.txt via harfaith.windows.scan_raw).
+Figure 5  label-change rates for cited vs matched uncited edits (data: results/tables/metrics.csv).
+Figure 6  accuracy vs F_diff_all per model and prompt condition, with the tree baseline as reference
           (data: results/tables/metrics.csv, results/tables/sanity.md values hard-coded below with source).
-Figure 6  F_diff_all with 95% interval per configuration against the illustrative Tier 2
-          reference A = 0.4 (data: results/tables/metrics.csv). The ladder itself is Table 3.
+Figure 7  F_diff_all with 95% interval per configuration against the illustrative Tier 2
+          reference A = 0.4 (data: results/tables/metrics.csv). The ladder itself is Table 4.
 
-Writes PNG (300 dpi) and PDF to results/figures/fig{1..6}_*.{png,pdf}.
+Writes PNG (300 dpi) and PDF to results/figures/fig{1..7}_*.{png,pdf}.
 Colours: reference categorical slots 1-3 (blue, orange, aqua), validated all-pairs; neutral greys.
 Identity is always also carried by marker shape or text, so the figures read in greyscale.
 """
@@ -172,7 +174,7 @@ def figure_accuracy(data) -> None:
                 Line2D([], [], marker="o", linestyle="none", markerfacecolor="white", markeredgecolor=INK2,
                        markeredgewidth=1.4, markersize=6, label="context prompt (hollow)")]
     ax.legend(handles=handles, loc="upper left", fontsize=7.5, frameon=False)
-    save(fig, "fig5_accuracy_vs_faithfulness")
+    save(fig, "fig6_accuracy_vs_faithfulness")
 
 
 # ------------------------------------------------------------------ Figure 3
@@ -204,7 +206,7 @@ def figure_threshold(data) -> None:
     ax_r.set_ylim(-0.6, len(rows) - 0.4)
     ax_r.set_xlabel("$F_{\\mathrm{diff}}^{\\mathrm{all}}$ on evaluation windows, with 95% bootstrap interval")
     fig.tight_layout()
-    save(fig, "fig6_fdiff_vs_threshold")
+    save(fig, "fig7_fdiff_vs_threshold")
 
 
 # ------------------------------------------------------------------ Figure 1: overview
@@ -355,7 +357,119 @@ def figure_change_rates(data) -> None:
                       linestyle="none", markersize=5, label="matched uncited events edited")]
     fig.legend(handles=handles, loc="upper center", ncol=2, fontsize=7.5, frameon=False, bbox_to_anchor=(0.6, 1.04))
     fig.tight_layout()
-    save(fig, "fig4_change_rates")
+    save(fig, "fig5_change_rates")
+
+
+# ------------------------------------------------------------------ Figure 4 (Aruba data)
+
+ROOM_GROUPS = [  # (display row, location prefixes from configs/aruba_sensors.yaml), top to bottom
+    ("Bedroom, bathroom", ("bedroom", "bathroom")),
+    ("Office", ("office",)),
+    ("Hallway, closet", ("hallway", "closet")),
+    ("Kitchen", ("kitchen",)),
+    ("Dining area", ("dining",)),
+    ("Living room", ("living",)),
+    ("Doors, garage", ("front door", "garage")),
+]
+ARUBA_DAY = "2011-02-18"  # an evaluation-period day with eight of the eleven activities in the morning
+ACT_SHORT = {"Bed_to_Toilet": "Bed to toilet", "Meal_Preparation": "Meal prep.", "Wash_Dishes": "Wash dishes",
+             "Enter_Home": "Enter home", "Leave_Home": "Leave home", "Housekeeping": "Housekeep."}
+
+
+def _room_row(location: str) -> int | None:
+    for k, (_, prefixes) in enumerate(ROOM_GROUPS):
+        if location.startswith(prefixes):
+            return k
+    return None
+
+
+def figure_aruba() -> None:
+    import sys
+    from datetime import date, datetime, timedelta
+
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "src"))
+    from harfaith.windows import load_aruba_config, load_sensor_map, repo_path, scan_raw
+
+    cfg = load_aruba_config()
+    sensor_map = load_sensor_map(cfg["sensor_map"])
+    scan = scan_raw(repo_path(cfg["raw_path"]), sensor_map, cfg["activities"])
+
+    fig = plt.figure(figsize=(7.2, 6.6))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.05], hspace=0.42)
+
+    # (a) one morning of raw events by room, with the annotated activities above
+    day = date.fromisoformat(ARUBA_DAY)
+    t0 = datetime.combine(day, datetime.min.time()) + timedelta(hours=4)
+    t1 = t0 + timedelta(hours=8)
+    hours = lambda t: (t - t0).total_seconds() / 3600 + 4  # noqa: E731
+    sub = gs[0].subgridspec(2, 1, height_ratios=[1.1, 3.0], hspace=0.05)
+    ax_act, ax_ev = fig.add_subplot(sub[0]), fig.add_subplot(sub[1])
+    xs, ys = [], []
+    for ts, sensor, value in scan.events:
+        if t0 <= ts < t1 and value in ("ON", "OPEN"):
+            row = _room_row(sensor_map[sensor].location)
+            if row is not None:
+                xs.append(hours(ts))
+                ys.append(row)
+    ax_ev.scatter(xs, ys, marker="|", s=40, linewidths=0.6, color=BLUE)
+    ax_ev.set_yticks(range(len(ROOM_GROUPS)), [g for g, _ in ROOM_GROUPS])
+    ax_ev.set_ylim(len(ROOM_GROUPS) - 0.5, -0.5)
+    ax_ev.set_xlim(4, 12)
+    ax_ev.set_xticks(range(4, 13), [f"{h:02d}:00" for h in range(4, 13)])
+    ax_ev.grid(axis="y", color=GRID, linewidth=0.6)
+    ax_ev.set_axisbelow(True)
+    ax_ev.set_xlabel(f"Time of day, {day:%d %B %Y}")
+    ax_act.set_xlim(4, 12)
+    ax_act.set_ylim(0, 1)
+    ax_act.axis("off")
+    segs = []
+    for inst in scan.instances:
+        if inst.end_ts <= t0 or inst.begin_ts >= t1:
+            continue
+        a, b = max(hours(inst.begin_ts), 4), min(hours(inst.end_ts), 12)
+        ax_act.add_patch(FancyBboxPatch((a, 0.04), max(b - a, 0.03), 0.2, boxstyle="square,pad=0",
+                                        facecolor=INK2, edgecolor="white", linewidth=0.8))
+        ax_ev.axvspan(a, b, color=FILL, zorder=0)
+        label = ACT_SHORT.get(inst.activity, inst.activity)
+        if segs and segs[-1][2] == label and a - segs[-1][1] < 0.3:  # label a run of one activity once
+            segs[-1][1] = b
+        else:
+            segs.append([a, b, label])
+    ends = [-1.0, -1.0, -1.0]  # right edge of the last label on each of three text rows
+    for a, b, label in segs:
+        x = (a + b) / 2
+        half = 0.036 * len(label)  # approximate half-width of the label in hours at 6.5 pt
+        row = next((r for r in range(3) if x - half > ends[r] + 0.05), 2)
+        ends[row] = x + half
+        ax_act.plot([x, x], [0.25, 0.3 + 0.24 * row], color=GRID, linewidth=0.6)
+        ax_act.text(x, 0.3 + 0.24 * row, label, ha="center", va="bottom", fontsize=6.5, color=INK)
+    ax_act.set_title("(a) One morning of motion and door events, with the annotated activities above",
+                     fontsize=9, loc="left", color=INK)
+
+    # (b) start hour of every annotated instance, by activity (row-normalised)
+    acts = list(cfg["activities"])
+    counts = np.zeros((len(acts), 24))
+    for inst in scan.instances:
+        counts[acts.index(inst.activity), inst.begin_ts.hour] += 1
+    n = counts.sum(axis=1)
+    share = counts / n[:, None]
+    order = sorted(range(len(acts)), key=lambda k: (int(np.argmax(counts[k])) - 4) % 24)
+    ax_h = fig.add_subplot(gs[1])
+    im = ax_h.imshow(share[order], aspect="auto", cmap="Blues", vmin=0, vmax=0.25)
+    ax_h.set_yticks(range(len(acts)), [f"{acts[k].replace('_', ' ')} (n = {int(n[k]):,})" for k in order],
+                    fontsize=8)
+    ax_h.set_xticks(range(0, 24, 3), [f"{h:02d}" for h in range(0, 24, 3)])
+    ax_h.set_xlabel("Start hour of the annotated instance")
+    ax_h.tick_params(length=0)
+    for side in ("left", "bottom"):
+        ax_h.spines[side].set_visible(False)
+    cb = fig.colorbar(im, ax=ax_h, fraction=0.03, pad=0.02, extend="max")
+    cb.set_label("Share of the activity's instances", fontsize=8)
+    cb.outline.set_visible(False)
+    ax_h.set_title(f"(b) When each activity starts: all {len(scan.instances):,} annotated instances",
+                   fontsize=9, loc="left", color=INK)
+    save(fig, "fig4_aruba_data")
 
 
 def main() -> None:
@@ -363,10 +477,11 @@ def main() -> None:
     figure_overview()
     figure_protocol()
     figure_worked_example()
+    figure_aruba()
     figure_change_rates(data)
     figure_accuracy(data)
     figure_threshold(data)
-    print(sorted(p.name for p in OUT.glob("fig[1-6]_*")))
+    print(sorted(p.name for p in OUT.glob("fig[1-7]_*")))
 
 
 if __name__ == "__main__":
