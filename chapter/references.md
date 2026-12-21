@@ -31,6 +31,24 @@ Cook, D. (2025a). *CASAS smart home dataset (aruba, cairo, milan, tulum) - free 
 
 Cook, D. (2025b). *CASAS smart home dataset - free living, motion, door, activity labels* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.15708568
 
+Dang, Q.-V. (2026a). Conformal-inspired overdue-risk scoring for validity-aware legal retrieval-augmented question answering. *Journal of Computational Law and Legal Technology*. Advance online publication. https://doi.org/10.47852/bonviewjcllt620212255
+
+Dang, Q.-V. (2026b). Fuzzy-conformal graph neural networks with distribution-free coverage guarantees for cybersecurity anomaly detection. *International Journal of Machine Learning and Cybernetics, 17*(12), Article 539. https://doi.org/10.1007/s13042-026-03371-3
+
+Dang, Q.-V. (2026c). Utilizing uncertainty measures to improve the performance of intrusion detection systems. *SN Computer Science, 7*(4), Article 344. https://doi.org/10.1007/s42979-026-04923-8
+
+Dang, Q.-V. (2027). VOUCH: Anytime-valid certificates for machine unlearning via paired-canary hypothesis-betting. *Machine Learning, 116*(1), Article 1. https://doi.org/10.1007/s10994-026-07196-7
+
+Dang, Q.-V., Dinh, M. N., Le, D., & Nguyen, D.-M. (2026). REIGN: Regime-enhanced intelligent Granger network for nonstationary causal discovery. *Journal of Data Science and Intelligent Systems*. Advance online publication. https://doi.org/10.47852/bonviewJDSIS620210441
+
+Dang, Q.-V., Le, D., & Dinh, M. N. (2026). SPADE: Spline additive-noise DAG estimation for interpretable nonlinear causal discovery in managerial decision support. *Array, 32*, Article 101335. https://doi.org/10.1016/j.array.2026.101335
+
+Dang, Q.-V., Nguyen, N.-S.-A., & Vo, T.-B.-D. (2026). CONFIDE: CONformal free inference for distribution-free estimation in causal competing risks. *Mathematics, 14*(2), Article 383. https://doi.org/10.3390/math14020383
+
+Dang, Q.-V., Nguyen, N.-S.-A., Vo, T.-B.-D., Dinh, M. N., Le, D., Vu, H. V., & Nguyen, P. L. (2026). Real-time hallucination correction in vision-language models using dynamic knowledge graph verification. *Discover Artificial Intelligence, 6*(1), Article 1607. https://doi.org/10.1007/s44163-026-01778-z
+
+Dang, Q.-V., & Pham, T.-H. (2024). Kernel methods for conformal prediction to detect botnets. In *Artificial Intelligence: Theory and Applications* (Lecture Notes in Networks and Systems, pp. 29–41). Springer. https://doi.org/10.1007/978-981-99-8476-3_3
+
 Das, D., Nishimura, Y., Vivek, R. P., Takeda, N., Fish, S. T., Plötz, T., & Chernova, S. (2023). Explainable activity recognition for smart home systems. *ACM Transactions on Interactive Intelligent Systems, 13*(2), 1–39. https://doi.org/10.1145/3561533
 
 DeYoung, J., Jain, S., Rajani, N. F., Lehman, E., Xiong, C., Socher, R., & Wallace, B. C. (2020). ERASER: A benchmark to evaluate rationalized NLP models. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics* (pp. 4443–4458). Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.408
@@ -60,6 +78,8 @@ Kim, Y., Xu, X., McDuff, D., Breazeal, C., & Park, H. W. (2024). Health-LLM: Lar
 Lang, J., Giese, M. A., Ilg, W., & Otte, S. (2023). Generating sparse counterfactual explanations for multivariate time series. In *Artificial Neural Networks and Machine Learning – ICANN 2023* (Lecture Notes in Computer Science, pp. 180–193). Springer. https://doi.org/10.1007/978-3-031-44223-0_15
 
 Lanham, T., Chen, A., Radhakrishnan, A., Steiner, B., Denison, C., Hernandez, D., Li, D., Durmus, E., Hubinger, E., Kernion, J., Lukošiūtė, K., Nguyen, K., Cheng, N., Joseph, N., Schiefer, N., Rausch, O., Larson, R., McCandlish, S., Kundu, S., . . . Perez, E. (2023). *Measuring faithfulness in chain-of-thought reasoning* (arXiv:2307.13702). arXiv. https://doi.org/10.48550/arXiv.2307.13702
+
+Le, D., Le, A. V., Rajasegarar, S., Nguyen, T. T., Dang, Q.-V., Dinh, M. N., Angelova, M., Luo, W., & Ngo, T. (2026). Local LLM-guided counterfactual augmentation for low-label log anomaly detection. In *Neural Information Processing* (Communications in Computer and Information Science, pp. 489–502). Springer. https://doi.org/10.1007/978-981-92-8230-2_34
 
 Leng, Z., Thukral, M., Liu, Y., Rajasekhar, H., Hiremath, S. K., He, J., & Plötz, T. (2026). AgentSense: Virtual sensor data generation using LLM agents in simulated home environments. *Proceedings of the AAAI Conference on Artificial Intelligence, 40*(3), 1891–1899. https://doi.org/10.1609/aaai.v40i3.37169
 

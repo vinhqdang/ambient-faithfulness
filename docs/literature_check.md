@@ -80,3 +80,10 @@ The chapter's claims about these works were checked against the arXiv abstracts.
 - Explanation needs in care: van Leersum & Peine (AI & Society 41(2), cited as 2026; online first 2025-10-05); Mathur et al. 2026 (CHI). Crossref gives the last author as "D Mynatt, Elizabeth", which the chapter cites as E. D. Mynatt.
 - Open items: the ICANN 2023 volume editors for Lang et al. and the PMLR v248 editors for Kim et al. are not given. Kundu et al. 2026 (arXiv review) was considered and not cited.
 - Table 1 is built only from the abstracts. "Not described" means that the abstract does not describe the item.
+
+## Fifth pass (2026-12-21): the author's own work
+
+Ten works are cited. Each is listed on the author's ORCID record (0000-0002-3877-8024). The one exception is Dang (2026a, JCLLT), which is not on ORCID but which the author confirmed. Metadata comes from Crossref. Claims are limited to each paper's abstract, or to its title where Crossref and Semantic Scholar hold no abstract (fuzzy-conformal GNN, kernel conformal botnets, SPADE, LLM-guided counterfactual augmentation, uncertainty for IDS, VOUCH).
+- Not cited: "A unified XAI-LLM approach for endotracheal suctioning activity recognition" (ABC 2026). The author states it is not their paper.
+- Also not cited: X-RAG (Quang-Dung Dang), Text-GCFExplainer (Khoa T. Dang) and CounterFair (author given only as "Dang, Quang"; not on the author's ORCID record).
+- In-text forms follow APA 7 disambiguation for identical "et al." forms, e.g. Dang, Nguyen, & Vo (2026) vs Dang, Nguyen, Vo, Dinh, et al. (2026).

@@ -94,9 +94,15 @@ def check_citations(md: str) -> list[str]:
                            body))
     entries = re.findall(r"(?m)^(?:van )?([A-Z][A-Za-zÀ-ž'\-]+),.*?\((\d{4}[ab]?)[,)]", reflist)
     keys = {(a, y) for a, y in entries}
+    # APA writes out co-authors when "et al." forms would collide ("Dang, Nguyen, & Vo, 2026"), so any
+    # author surname of an entry also counts as a match for that entry's year
+    coauthors = set()
+    for m in re.finditer(r"(?m)^(?:van )?[A-Z].*?\((\d{4}[ab]?)[,)]", reflist):
+        for name in re.findall(r"([A-Z][A-Za-zÀ-ž'\-]+), (?:[A-Z]\.)", m.group(0)):
+            coauthors.add((name, m.group(1)))
     print(f"citation check: {len(cites)} author-year pairs in text, {len(keys)} reference entries")
     for a, y in sorted(cites):
-        if (a, y) not in keys and a not in {"Article", "Regulation", "Directive", "Decree", "Law", "Recital",
+        if (a, y) not in keys | coauthors and a not in {"Article", "Regulation", "Directive", "Decree", "Law", "Recital",
                                             "Annex", "Table", "Figure", "Section", "Amendment", "Rule"} | MONTHS:
             problems.append(f"in text, not in references: {a} {y}")
     for a, y in sorted(keys):
